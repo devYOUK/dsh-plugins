@@ -188,7 +188,7 @@ window.__ModuleLoader__.load({
       '[role="tree"][data-wg-tree="search"]{display:flex;flex-direction:column;}',
       '[role="tree"][data-wg-tree="search"]>[data-wg-search-row]{margin-top:2px !important;}',
       '[data-wg-hidden="1"]{display:none !important;}',
-      '[data-wg-header]{position:relative;display:flex;align-items:center;gap:6px;box-sizing:border-box;height:32px;padding:0 8px;border-radius:var(--dsw-radius-md);color:var(--dsw-alias-label-secondary);font-size:14px;line-height:20px;font-weight:600;user-select:none;cursor:pointer;}',
+      '[data-wg-header]{position:relative;display:flex;align-items:center;gap:6px;box-sizing:border-box;height:38px;padding:0 8px;border-radius:var(--dsw-radius-md);color:var(--dsw-alias-label-secondary);font-size:14px;line-height:22px;font-weight:600;user-select:none;cursor:pointer;}',
       '[data-wg-header][data-wg-gap="1"]{margin-top:12px !important;}',
       '[data-wg-header]:hover{background-color:var(--dsw-alias-interactive-bg-hover);}',
       '[data-wg-tree="search"]>[data-wg-header]{margin-top:8px;cursor:default;}',
