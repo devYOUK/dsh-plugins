@@ -189,6 +189,7 @@ window.__ModuleLoader__.load({
       '[role="tree"][data-wg-tree="search"]>[data-wg-search-row]{margin-top:2px !important;}',
       '[data-wg-hidden="1"]{display:none !important;}',
       '[data-wg-header]{position:relative;display:flex;align-items:center;gap:6px;box-sizing:border-box;height:32px;padding:0 8px;border-radius:var(--dsw-radius-md);color:var(--dsw-alias-label-primary);font-size:14px;line-height:20px;font-weight:600;user-select:none;cursor:pointer;}',
+      '[data-wg-header][data-wg-gap="1"]{margin-top:12px !important;}',
       '[data-wg-header]:hover{background-color:var(--dsw-alias-interactive-bg-hover);}',
       '[data-wg-tree="search"]>[data-wg-header]{margin-top:8px;cursor:default;}',
       '[data-wg-tree="search"]>[data-wg-header]:hover{background-color:transparent;}',
@@ -443,7 +444,7 @@ window.__ModuleLoader__.load({
       if (element.style.order !== order) element.style.order = order;
     }
 
-    function updateHeader(header, groupId, name, search, order, collapsed) {
+    function updateHeader(header, groupId, name, search, order, collapsed, gap) {
       header.setAttribute('data-wg-group-id', groupId);
       if (search) {
         header.setAttribute('data-wg-search', '1');
@@ -468,6 +469,7 @@ window.__ModuleLoader__.load({
         nameElement.setAttribute('title', name);
       }
       setOrder(header, order);
+      setBooleanAttr(header, 'data-wg-gap', gap === true);
     }
 
     function clearSection(section) {
@@ -633,6 +635,7 @@ window.__ModuleLoader__.load({
             nextRows.add(row);
           }
           const desiredHeaders = new Set();
+          let headerCount = 0;
           const getHeader = (groupId, name, order) => {
             desiredHeaders.add(groupId);
             let header = ui.headers.get(groupId);
@@ -641,7 +644,8 @@ window.__ModuleLoader__.load({
               ui.headers.set(groupId, header);
             }
             if (header.parentElement !== searchTree) searchTree.appendChild(header);
-            updateHeader(header, groupId, name, true, order, false);
+            updateHeader(header, groupId, name, true, order, false, headerCount > 0);
+            headerCount += 1;
           };
           snapshotNow.groups.forEach((group, groupIndex) => {
             const groupRows = buckets.get(group.id);
@@ -733,6 +737,7 @@ window.__ModuleLoader__.load({
         }
 
         const desiredHeaders = new Set();
+        let headerCount = 0;
         const getHeader = (groupId, name, order, isCollapsed) => {
           desiredHeaders.add(groupId);
           let header = ui.headers.get(groupId);
@@ -741,7 +746,8 @@ window.__ModuleLoader__.load({
             ui.headers.set(groupId, header);
           }
           if (header.parentElement !== workspaceTree) workspaceTree.appendChild(header);
-          updateHeader(header, groupId, name, false, order, isCollapsed);
+          updateHeader(header, groupId, name, false, order, isCollapsed, headerCount > 0);
+          headerCount += 1;
         };
         const setSection = (entry, owner, order) => {
           entry.element.setAttribute('data-wg-section', '1');

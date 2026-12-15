@@ -39,6 +39,7 @@ updated: 2026-12-15
 - 找到侧栏的 `[role="tree"]`（工作区视图的树），确认顶层存在工作区分组 section。宿主用 `HoverCard` 的 `span` 包裹项目行和会话行，所以 section 内要向下查找 `[data-row-key^="workspace:"]` / `[data-row-key^="session:"]`，不能只看直接子节点。
   - 给工作区 section 写 `data-wg-section` / `data-wg-group`，用 CSS `order` 排列：分组 headers 和 sections 按 "分组序号 × 步长 + 组内宿主顺序" 排序；空分组只有标题；未分组区域最后。
 - 仅当至少存在一个自定义分组时注入分组标题（直接子元素，不用 `data-row-key` 以免干扰宿主动画）；没有任何分组时清除全部注入、保持宿主侧栏原样。标题含折叠箭头、分组图标、名称；使用插件自有 `data-wg-*` 属性和样式，颜色只用主题 token。
+- 分组标题按显示顺序除第一个外设置 `data-wg-gap="1"`，用 CSS `margin-top` 拉开组间距；有分组时的未分组标题同样与上一组分隔。
   - 折叠：点击标题切换当前浏览器的 `collapsedGroups`（`localStorage` 键 `dsh-workspace-groups:collapsed`，对象 `group id → true`）；折叠的组给所有 member section 加 `hidden` 属性，标题保留。未分组标题同用此机制（键为 `__ungrouped__`）。
 - 未分组标题：只有在存在自定义分组且存在未分组项目/未归属 section 时显示在所有分组之后；否则不插入。
   - 宿主重建 section/标题后由观察器补齐；卸载插件或切换视图时移除全部注入节点与属性。

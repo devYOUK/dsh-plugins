@@ -88,6 +88,8 @@ start ungrouped.
 - Empty groups stay visible. **Ungrouped** sits after all groups and disappears
   when no ungrouped projects exist. Before the first custom group exists, the
   sidebar keeps the host layout and shows no group or Ungrouped header.
+- Consecutive group blocks have extra vertical spacing, starting with the second
+  group; the Ungrouped header is separated from the previous group as well.
 - Group definitions, order, and memberships are stored on the Host. Collapse
   state is stored per browser. Grouping applies in the host's **WorkSpace**
   view; **Workspace Tree** and **In one list** keep the host layout.

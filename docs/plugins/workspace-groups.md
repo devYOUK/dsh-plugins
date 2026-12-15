@@ -39,6 +39,7 @@
 - 树加 `data-wg-tree="workspace"` 并设为 flex column；分组标题是直接子节点（无 `data-row-key`，不干扰宿主动画），用 `data-wg-header` / `data-wg-group-id` 标记。
 - 仅当至少存在一个自定义分组时才注入分组标题并接管侧栏分组/拖拽；没有任何分组时清除全部注入，侧栏保持宿主原样，不显示「未分组」标题。
 - 有分组时每个分组一个标题（含空组）；「未分组」标题只在有未分组项目/段时出现。顺序由 `order` 控制：分组按 Host 顺序，组内按宿主 DOM 顺序；未分组在所有分组之后。
+- 分组标题按显示顺序除第一个外设置 `data-wg-gap`，CSS `margin-top` 提供组间额外间距；未分组标题同样与上一组分隔。
   - 折叠：点击/Enter/Space 切换，写入 `localStorage['dsh-workspace-groups:collapsed']`（`__ungrouped__` 表示未分组）；折叠组的所有 section 用 `data-wg-hidden` 隐藏。空组标题仍保留。
   - 标题右键菜单：新建分组（空组）、重命名、删除（确认对话框显示组内项目数）。
 - 搜索树：
