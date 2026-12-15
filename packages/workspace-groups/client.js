@@ -601,6 +601,10 @@ window.__ModuleLoader__.load({
         }
 
         if (searchTree !== null) {
+          if (snapshotNow.groups.length === 0) {
+            clearUi(ui);
+            return;
+          }
           if (ui.kind !== 'search' || ui.tree !== searchTree) {
             clearUi(ui);
             ui.kind = 'search';
@@ -682,6 +686,10 @@ window.__ModuleLoader__.load({
           ui.kind = 'tree';
           ui.tree = workspaceTree;
         }
+        if (snapshotNow.groups.length === 0) {
+          clearUi(ui);
+          return;
+        }
 
         const sections = [];
         const nextSections = new Set();
@@ -694,11 +702,6 @@ window.__ModuleLoader__.load({
           const label = row === null ? '' : sectionTitle(row);
           sections.push({ element: child, workspaceId, label });
           nextSections.add(child);
-        }
-
-        if (snapshotNow.groups.length === 0 && sections.length === 0) {
-          clearUi(ui);
-          return;
         }
 
         const byLabel = new Map();

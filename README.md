@@ -86,7 +86,8 @@ start ungrouped.
   header to remove it. Drag group headers to reorder the groups. Dragging a
   project onto another project row keeps the host's workspace reorder.
 - Empty groups stay visible. **Ungrouped** sits after all groups and disappears
-  when no ungrouped projects exist.
+  when no ungrouped projects exist. Before the first custom group exists, the
+  sidebar keeps the host layout and shows no group or Ungrouped header.
 - Group definitions, order, and memberships are stored on the Host. Collapse
   state is stored per browser. Grouping applies in the host's **WorkSpace**
   view; **Workspace Tree** and **In one list** keep the host layout.
@@ -139,7 +140,7 @@ are switched on in the Plugins page.
 - Right-clicking a workspace row opens the workspace menu, including
   **Move to group** when the grouping plugin is enabled.
 - Group headers appear in the sidebar; an **Ungrouped** header appears while
-  ungrouped projects exist.
+  ungrouped projects exist, once at least one custom group exists.
 
 ## Uninstall
 

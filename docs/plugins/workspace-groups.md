@@ -36,13 +36,14 @@
 - 在 `[data-sidebar-list-area]` 内找 `[role="tree"]`：普通树与 class 含 `searchTree` 的搜索树分别处理；MutationObserver 监听侧栏变化，1 秒轮询兜底视图模式变化。
 - 普通树：
   - 工作区 section（直接子节点含 `[data-row-key^="workspace:"]`，或直接含 session 行的宿主未分组段）写入 `data-wg-section` / `data-wg-owner` / `data-wg-workspace-id` 与 inline `order`。
-  - 树加 `data-wg-tree="workspace"` 并设为 flex column；分组标题是直接子节点（无 `data-row-key`，不干扰宿主动画），用 `data-wg-header` / `data-wg-group-id` 标记。
-  - 每个分组一个标题（含空组）；「未分组」标题只在有未分组项目/段时出现。顺序由 `order` 控制：分组按 Host 顺序，组内按宿主 DOM 顺序；未分组在所有分组之后。
+- 树加 `data-wg-tree="workspace"` 并设为 flex column；分组标题是直接子节点（无 `data-row-key`，不干扰宿主动画），用 `data-wg-header` / `data-wg-group-id` 标记。
+- 仅当至少存在一个自定义分组时才注入分组标题并接管侧栏分组/拖拽；没有任何分组时清除全部注入，侧栏保持宿主原样，不显示「未分组」标题。
+- 有分组时每个分组一个标题（含空组）；「未分组」标题只在有未分组项目/段时出现。顺序由 `order` 控制：分组按 Host 顺序，组内按宿主 DOM 顺序；未分组在所有分组之后。
   - 折叠：点击/Enter/Space 切换，写入 `localStorage['dsh-workspace-groups:collapsed']`（`__ungrouped__` 表示未分组）；折叠组的所有 section 用 `data-wg-hidden` 隐藏。空组标题仍保留。
   - 标题右键菜单：新建分组（空组）、重命名、删除（确认对话框显示组内项目数）。
 - 搜索树：
   - 结果行是会话级 `[role="treeitem"]`，没有 workspaceId；按 `[class*="searchResultWorkspace"]` 的工作区标签映射到工作区（标签来自最近一次普通树的标签缓存，失败时用 `useWorkspaces` 标题兜底；标题重复时按 DOM 中先出现的映射），再经成员关系归组。
-  - 只注入有命中结果的分组标题；命中分组临时展开（不读写折叠状态），无命中分组不出现；未分组仅在存在未分组命中时出现。搜索标题只展示，无折叠/编辑/拖拽。
+- 没有任何自定义分组时不处理搜索树（保持宿主平铺结果）；有分组时只注入有命中结果的分组标题；命中分组临时展开（不读写折叠状态），无命中分组不出现；未分组仅在存在未分组命中时出现。搜索标题只展示，无折叠/编辑/拖拽。
   - 清空搜索后宿主恢复普通树，插件按本地折叠状态重新注入，从而恢复搜索前状态。
 
 ## 拖拽
