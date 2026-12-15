@@ -42,6 +42,7 @@ updated: 2026-12-15
 - 分组标题按显示顺序除第一个外设置 `data-wg-gap="1"`，用 CSS `margin-top` 拉开组间距；有分组时的未分组标题同样与上一组分隔。
 - 分组标题文字使用 `--dsw-alias-label-secondary`，折叠箭头使用 `--dsw-alias-label-tertiary`，颜色随主题自适应。
 - 分组标题行高 38px（字号 14px，`line-height: 22px`）。
+- 分组区域内的项目行/会话行通过覆盖 `--dsh-workspace-indent` 增加左缩进（宿主该查看模式下基础缩进为 0）。
   - 折叠：点击标题切换当前浏览器的 `collapsedGroups`（`localStorage` 键 `dsh-workspace-groups:collapsed`，对象 `group id → true`）；折叠的组给所有 member section 加 `hidden` 属性，标题保留。未分组标题同用此机制（键为 `__ungrouped__`）。
 - 未分组标题：只有在存在自定义分组且存在未分组项目/未归属 section 时显示在所有分组之后；否则不插入。
   - 宿主重建 section/标题后由观察器补齐；卸载插件或切换视图时移除全部注入节点与属性。

@@ -185,6 +185,7 @@ window.__ModuleLoader__.load({
     const STYLE_TEXT = [
       '[role="tree"][data-wg-tree="workspace"]{display:flex;flex-direction:column;}',
       '[role="tree"][data-wg-tree="workspace"]>[data-wg-section]{margin-top:2px !important;}',
+      '[role="tree"][data-wg-tree="workspace"]>[data-wg-section]{--dsh-workspace-indent:12px !important;}',
       '[role="tree"][data-wg-tree="search"]{display:flex;flex-direction:column;}',
       '[role="tree"][data-wg-tree="search"]>[data-wg-search-row]{margin-top:2px !important;}',
       '[data-wg-hidden="1"]{display:none !important;}',

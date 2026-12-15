@@ -42,6 +42,7 @@
 - 分组标题按显示顺序除第一个外设置 `data-wg-gap`，CSS `margin-top` 提供组间额外间距；未分组标题同样与上一组分隔。
 - 分组标题前不显示额外分组图标，只保留折叠箭头；标题文字使用 `--dsw-alias-label-secondary`（宿主次要文字色，比主文字浅一档）；折叠箭头使用 `--dsw-alias-label-tertiary`。
 - 分组标题行高为 `38px`（字号 14px、`line-height: 22px`），比普通项目行略高。
+- 分组区域内的项目行与会话行通过覆盖 `--dsh-workspace-indent` 增加 `12px` 左缩进。
   - 折叠：点击/Enter/Space 切换，写入 `localStorage['dsh-workspace-groups:collapsed']`（`__ungrouped__` 表示未分组）；折叠组的所有 section 用 `data-wg-hidden` 隐藏。空组标题仍保留。
   - 标题右键菜单：新建分组（空组）、重命名、删除（确认对话框显示组内项目数）。
 - 搜索树：
