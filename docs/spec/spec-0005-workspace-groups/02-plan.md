@@ -36,7 +36,7 @@ updated: 2026-12-15
 - 注册一个不可见的 `shell.overlay` 条目（如 `id: workspace-groups`），组件使用 slot 标准 props 的 `useWorkspaces`（以及搜索标签匹配需要的快照），渲染分组对话框、右键菜单、toast 与一个 `<style>` 元素。
 - 视图模式：读取宿主持久化视图状态 `dsh.workspace.view.v5` 的 `groupBy`。只有 `groupBy === 'workspace'` 时启用分组增强；否则移除所有注入标题/属性和拖拽监听效果。
 - 在 `[data-sidebar-list-area]` 上挂 `MutationObserver`（rAF 合并），每次宿主重渲染后重新同步：
-  - 找到侧栏的 `[role="tree"]`（工作区视图的树），确认顶层存在工作区分组 section（直接子节点含 `[data-row-key^="workspace:"]`）。
+- 找到侧栏的 `[role="tree"]`（工作区视图的树），确认顶层存在工作区分组 section。宿主用 `HoverCard` 的 `span` 包裹项目行和会话行，所以 section 内要向下查找 `[data-row-key^="workspace:"]` / `[data-row-key^="session:"]`，不能只看直接子节点。
   - 给工作区 section 写 `data-wg-section` / `data-wg-group`，用 CSS `order` 排列：分组 headers 和 sections 按 "分组序号 × 步长 + 组内宿主顺序" 排序；空分组只有标题；未分组区域最后。
 - 仅当至少存在一个自定义分组时注入分组标题（直接子元素，不用 `data-row-key` 以免干扰宿主动画）；没有任何分组时清除全部注入、保持宿主侧栏原样。标题含折叠箭头、分组图标、名称；使用插件自有 `data-wg-*` 属性和样式，颜色只用主题 token。
   - 折叠：点击标题切换当前浏览器的 `collapsedGroups`（`localStorage` 键 `dsh-workspace-groups:collapsed`，对象 `group id → true`）；折叠的组给所有 member section 加 `hidden` 属性，标题保留。未分组标题同用此机制（键为 `__ungrouped__`）。

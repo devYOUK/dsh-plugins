@@ -35,7 +35,7 @@
 - 仅在宿主视图状态 `dsh.workspace.view.v5` 的 `groupBy === 'workspace'` 时启用；读不到时在普通工作区树存在的情况下回退为 `workspace`，并在会话内记住最近模式。`workspace-tree` / `flat` 下清除全部注入内容。
 - 在 `[data-sidebar-list-area]` 内找 `[role="tree"]`：普通树与 class 含 `searchTree` 的搜索树分别处理；MutationObserver 监听侧栏变化，1 秒轮询兜底视图模式变化。
 - 普通树：
-  - 工作区 section（直接子节点含 `[data-row-key^="workspace:"]`，或直接含 session 行的宿主未分组段）写入 `data-wg-section` / `data-wg-owner` / `data-wg-workspace-id` 与 inline `order`。
+- 工作区 section（宿主用 `HoverCard` 的 `span` 包裹项目行/会话行；section 内向下查找 `[data-row-key^="workspace:"]`，或含 session 行的宿主未分组段）写入 `data-wg-section` / `data-wg-owner` / `data-wg-workspace-id` 与 inline `order`。项目行重排查询同样在 section 内向下查找项目行。
 - 树加 `data-wg-tree="workspace"` 并设为 flex column；分组标题是直接子节点（无 `data-row-key`，不干扰宿主动画），用 `data-wg-header` / `data-wg-group-id` 标记。
 - 仅当至少存在一个自定义分组时才注入分组标题并接管侧栏分组/拖拽；没有任何分组时清除全部注入，侧栏保持宿主原样，不显示「未分组」标题。
 - 有分组时每个分组一个标题（含空组）；「未分组」标题只在有未分组项目/段时出现。顺序由 `order` 控制：分组按 Host 顺序，组内按宿主 DOM 顺序；未分组在所有分组之后。

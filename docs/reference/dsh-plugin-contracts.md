@@ -55,7 +55,8 @@ source:
 | `[class*="title"]` | 工作区标题 span | 收藏样式目标（CSS Modules 类名含 title） |
 | `[data-sidebar-list-area]` | 侧栏浏览区 | 分组插件定位工作区列表与搜索列表 |
 | `[role="tree"]`（class 含 `searchTree` 时为搜索树） | 侧栏工作区树 / 搜索结果 | 分组标题注入与行排序（CSS `order`） |
-| 树上直接子节点含 `[data-row-key^="workspace:"]` | 工作区 section | 分组最小单元；`workspace:` 空 id 是宿主未分组会话段 |
+| 工作区 section（树的直接子节点 `div`，内部含被 `HoverCard` `span` 包裹的项目行/会话行） | 工作区 section | 分组最小单元；`workspace:` 空 id 是宿主未分组会话段 |
+| `HoverCard` 包裹的 `span` | 工作区/会话行外层 | 项目行和会话行不是 section 的直接子节点，需在 section 内向下查找 `data-row-key` |
 | `[class*="projectText"] [class*="title"]` | 工作区行标题 | 搜索态按工作区标题映射分组 |
 | `[class*="searchResultWorkspace"]` | 搜索结果的工作区标签 | 搜索态把会话结果归入所属分组 |
 

@@ -695,8 +695,8 @@ window.__ModuleLoader__.load({
         const nextSections = new Set();
         for (const child of Array.from(workspaceTree.children)) {
           if (child.hasAttribute('data-wg-header')) continue;
-          const row = child.querySelector(':scope > [data-row-key^="workspace:"]');
-          const hasSession = row === null && child.querySelector(':scope > [data-row-key^="session:"]') !== null;
+          const row = child.querySelector('[data-row-key^="workspace:"]');
+          const hasSession = row === null && child.querySelector('[data-row-key^="session:"]') !== null;
           if (row === null && !hasSession) continue;
           const workspaceId = row === null ? null : extractWorkspaceId(row);
           const label = row === null ? '' : sectionTitle(row);
@@ -1054,7 +1054,7 @@ window.__ModuleLoader__.load({
             const workspaceId = dragCopy.workspaceId;
             const tree = uiRef.current.tree;
             if (tree === null) return;
-            const rowElements = Array.from(tree.querySelectorAll(':scope > [data-wg-section] > [data-row-key^="workspace:"]'));
+            const rowElements = Array.from(tree.querySelectorAll('[data-wg-section] [data-row-key^="workspace:"]'));
             const ids = rowElements.map((row) => extractWorkspaceId(row)).filter((id) => id !== null);
             if (!ids.includes(workspaceId) || !ids.includes(drop.targetId)) return;
             const rest = ids.filter((id) => id !== workspaceId);
