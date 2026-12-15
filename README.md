@@ -12,11 +12,13 @@ in the app; the source also doubles as a reference for writing your own.
 |---|---|---|
 | 对话内搜索 / In-conversation Search | `@local/dsh-chat-search` | `Ctrl+F` search over the transcript: highlights, history, glass-styled bar, optional folded-process search |
 | Git 分支速览 / Git Branch Glance | `@local/dsh-git-branch-pill` | Branch and diff-stat pill in the composer status row |
-| 工作区右键菜单 / Workspace Context Menu | `@local/dsh-workspace-menu` | Right-click a workspace row: open it in Explorer, or rename it |
+| 工作区右键菜单 / Workspace Context Menu | `@local/dsh-workspace-menu` | Right-click a workspace row: open it in Explorer, favorite it, move it to a group, or rename it |
+| 工作区分组 / Workspace Groups | `@local/dsh-workspace-groups` | Custom groups for sidebar workspaces: menu and drag assignment, group order, collapse, grouped search |
 
-All three target the current DSH Web client. They rely on host slots and
+All four target the current DSH Web client. They rely on host slots and
 services (`conversation.composer.dock`, `plugins.row.config`, `shell.overlay`,
-`ctx.configForms`), so a major DSH upgrade may need small adjustments.
+`ctx.configForms`, `storageDomain`), so a major DSH upgrade may need small
+adjustments.
 
 ## In-conversation Search (chat-search)
 
@@ -64,6 +66,30 @@ Right-click a workspace row in the sidebar:
 The menu closes on an outside click, `Esc`, scrolling or window blur. It only
 reacts to workspace rows; right-clicking anywhere else keeps the app's own menu.
 
+## Workspace Groups (workspace-groups)
+
+Organize sidebar projects (workspaces) into custom groups. A group can contain
+several projects; a project belongs to at most one group, and new projects
+start ungrouped.
+
+- Right-click a workspace and choose **Move to group**: the submenu lists the
+  groups in order, offers **New group…** (creates a group and moves the current
+  project into it), and shows **Remove from group** when the project belongs to
+  one.
+- Right-click a group header to create an empty group, rename it, or delete it.
+  Deleting asks for confirmation; its projects return to Ungrouped and are not
+  removed.
+- Drag a project row onto a group header to move it, or onto the **Ungrouped**
+  header to remove it. Drag group headers to reorder the groups. Dragging a
+  project onto another project row keeps the host's workspace reorder.
+- Empty groups stay visible. **Ungrouped** sits after all groups and disappears
+  when no ungrouped projects exist.
+- Group definitions, order, and memberships are stored on the Host. Collapse
+  state is stored per browser. Grouping applies in the host's **WorkSpace**
+  view; **Workspace Tree** and **In one list** keep the host layout.
+- Search keeps groups: groups without matches are hidden, matched groups are
+  shown expanded, and clearing search restores the previous collapse state.
+
 ## Install
 
 ### Prerequisites
@@ -80,9 +106,10 @@ reacts to workspace rows; right-clicking anywhere else keeps the app's own menu.
 3. Enter the absolute path of one package directory, for example
    `<repo>\packages\chat-search`, press **安装**.
 4. When the install finishes, click **立即启用**.
-5. Repeat for `<repo>\packages\git-branch-pill` and
-   `<repo>\packages\workspace-menu` if you want the branch pill and the
-   workspace context menu.
+5. Repeat for `<repo>\packages\git-branch-pill`,
+   `<repo>\packages\workspace-menu`, and
+   `<repo>\packages\workspace-groups` if you want the branch pill, the workspace
+   context menu, and workspace groups.
 
 The page installs, selects the bundle and recomposes the profile for you.
 
@@ -92,6 +119,7 @@ The page installs, selects the bundle and recomposes the profile for you.
 dsh plugin --profile desktop add <repo>\packages\chat-search
 dsh plugin --profile desktop add <repo>\packages\git-branch-pill
 dsh plugin --profile desktop add <repo>\packages\workspace-menu
+dsh plugin --profile desktop add <repo>\packages\workspace-groups
 ```
 
 `dsh plugin add` only edits the profile manifest, so restart DSH afterwards (or
@@ -100,12 +128,15 @@ are switched on in the Plugins page.
 
 ### Verify
 
-- The Plugins page lists **对话内搜索**, **Git 分支速览** and **工作区右键菜单**
-  as installed and enabled.
+- The Plugins page lists **对话内搜索**, **Git 分支速览**, **工作区右键菜单**
+  and **工作区分组** as installed and enabled.
 - `Ctrl+F` opens the search bar, typing highlights matches, and the 配置 page
   shows three fields.
 - The composer status row shows the branch pill; clicking it opens the popover.
-- Right-clicking a workspace row opens the two-item menu.
+- Right-clicking a workspace row opens the workspace menu, including
+  **Move to group** when the grouping plugin is enabled.
+- Group headers appear in the sidebar; an **Ungrouped** header appears while
+  ungrouped projects exist.
 
 ## Uninstall
 
@@ -115,6 +146,7 @@ From the Plugins page: open the bundle and choose **卸载**. Or from the CLI:
 dsh plugin --profile desktop remove @local/dsh-chat-search
 dsh plugin --profile desktop remove @local/dsh-git-branch-pill
 dsh plugin --profile desktop remove @local/dsh-workspace-menu
+dsh plugin --profile desktop remove @local/dsh-workspace-groups
 ```
 
 Restart DSH afterwards. Settings are persisted in the profile patch
@@ -127,6 +159,9 @@ clean slate.
 - Config: the profile patch above, under `- id: chat-search`.
 - Search history: `localStorage` key `dsh-chat-search:history` (per browser,
   capped at 20 entries).
+- Workspace groups: the Host storage domain `workspace_groups` (groups, order,
+  memberships). Group collapse state: `localStorage` key
+  `dsh-workspace-groups:collapsed`.
 
 ## Documentation
 

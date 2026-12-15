@@ -8,13 +8,19 @@ window.__ModuleLoader__.load({
     const NS = 'workspace.menu';
     const ROW_PREFIX = 'workspace:';
     const MENU_WIDTH = 208;
-    const MENU_HEIGHT = 128;
+    const MENU_HEIGHT = 160;
     const FAVORITES_KEY = 'dsh-workspace-menu:favorites';
     const FAVORITE_ATTR = 'data-workspace-favorite';
     const FAVORITE_CSS = '[data-workspace-favorite="true"] [class*="title"]{color:var(--dsw-alias-state-business-primary);font-weight:600}';
 
     const zh = {
       openInExplorer: '用文件资源管理器打开',
+      moveToGroup: '移动到分组',
+      moveFailed: '移动分组失败：{message}',
+      newGroup: '新建分组…',
+      removeFromGroup: '移出分组',
+      groupLoading: '分组加载中…',
+      groupLoadFailed: '分组加载失败',
       addFavorite: '添加收藏',
       removeFavorite: '取消收藏',
       rename: '重命名',
@@ -30,6 +36,12 @@ window.__ModuleLoader__.load({
 
     const en = {
       openInExplorer: 'Open in File Explorer',
+      moveToGroup: 'Move to group',
+      moveFailed: 'Failed to move group: {message}',
+      newGroup: 'New group…',
+      removeFromGroup: 'Remove from group',
+      groupLoading: 'Loading groups…',
+      groupLoadFailed: 'Failed to load groups',
       addFavorite: 'Add to favorites',
       removeFavorite: 'Remove from favorites',
       rename: 'Rename',
@@ -195,12 +207,15 @@ window.__ModuleLoader__.load({
     function WorkspaceMenu({ ctx, t, useWorkspaces = () => [] }) {
       const workspaces = useWorkspaces((state) => state.items);
       const [menu, setMenu] = useState(null);
+      const [submenuOpen, setSubmenuOpen] = useState(false);
+      const [groupsSnapshot, setGroupsSnapshot] = useState(null);
       const [hover, setHover] = useState(null);
       const [rename, setRename] = useState(null);
       const [toast, setToast] = useState(null);
       const [favorites, setFavorites] = useState(loadFavorites);
       const renameOpen = rename !== null;
       const menuRef = useRef(null);
+      const submenuRef = useRef(null);
       const inputRef = useRef(null);
 
       useEffect(() => {
@@ -218,6 +233,7 @@ window.__ModuleLoader__.load({
           event.preventDefault();
           const position = menuPosition(event.clientX, event.clientY);
           setHover(null);
+          setSubmenuOpen(false);
           setMenu({ ...position, workspace: workspace });
         };
         document.addEventListener('contextmenu', onContextMenu, true);
@@ -228,6 +244,7 @@ window.__ModuleLoader__.load({
         if (menu === null) return undefined;
         const onPointerDown = (event) => {
           if (menuRef.current !== null && menuRef.current.contains(event.target)) return;
+          if (submenuRef.current !== null && submenuRef.current.contains(event.target)) return;
           setMenu(null);
         };
         const onKeyDown = (event) => {
@@ -286,6 +303,21 @@ window.__ModuleLoader__.load({
         };
       }, [favorites]);
 
+      useEffect(() => {
+        const service = ctx.get('workspaceGroups');
+        if (service === undefined || service === null) {
+          setGroupsSnapshot(null);
+          return undefined;
+        }
+        const update = () => setGroupsSnapshot(service.getSnapshot());
+        update();
+        return service.subscribe(update);
+      }, [ctx, menu !== null]);
+
+      useEffect(() => {
+        if (menu === null) setSubmenuOpen(false);
+      }, [menu]);
+
       const toggleFavorite = (workspaceId) => {
         setFavorites((current) => {
           const next = current.includes(workspaceId)
@@ -336,6 +368,86 @@ window.__ModuleLoader__.load({
         onClick: action,
       }, label);
 
+      const submenuItem = (id, label, action, disabled) => h('button', {
+        type: 'button',
+        role: 'menuitem',
+        disabled: disabled === true,
+        style: {
+          ...itemStyle,
+          cursor: disabled === true ? 'default' : 'pointer',
+          opacity: disabled === true ? 0.45 : 1,
+          background: hover === id ? 'var(--dsw-alias-interactive-bg-hover)' : 'transparent',
+        },
+        onMouseEnter: () => {
+          if (disabled !== true) setHover(id);
+        },
+        onMouseLeave: () => setHover(null),
+        onClick: disabled === true ? undefined : action,
+      }, label);
+
+      const runGroupMove = (workspaceId, targetGroupId) => {
+        const service = ctx.get('workspaceGroups');
+        if (service === undefined || service === null) return;
+        setSubmenuOpen(false);
+        setMenu(null);
+        let operation;
+        try {
+          operation = service.moveWorkspace(workspaceId, targetGroupId);
+        } catch (error) {
+          service.reportError(t('moveFailed', { message: messageOf(error) }));
+          return;
+        }
+        Promise.resolve(operation).catch((error) => {
+          service.reportError(t('moveFailed', { message: messageOf(error) }));
+        });
+      };
+
+      const groupsService = ctx.get('workspaceGroups');
+      const groupsState = groupsSnapshot ?? (groupsService !== undefined && groupsService !== null ? groupsService.getSnapshot() : null);
+      const hasGroupsService = groupsService !== undefined && groupsService !== null;
+
+      const renderGroupSubmenu = () => {
+        if (!hasGroupsService || menu === null) return null;
+        const status = groupsState === null ? 'loading' : groupsState.status;
+        const groups = groupsState === null ? [] : groupsState.groups;
+        const membership = groupsState === null ? null : (groupsState.memberships[menu.workspace.workspaceId] ?? null);
+        const items = [];
+        let itemCount = 0;
+        if (status !== 'ready') {
+          items.push(submenuItem('group-status', status === 'loading' ? t('groupLoading') : t('groupLoadFailed'), null, true));
+          itemCount += 1;
+        } else {
+          for (const group of groups) {
+            const checked = membership === group.id;
+            items.push(submenuItem(
+              `group:${group.id}`,
+              (checked ? '✓ ' : '') + group.name,
+              () => runGroupMove(menu.workspace.workspaceId, group.id),
+              checked,
+            ));
+            itemCount += 1;
+          }
+          if (membership !== null) {
+            items.push(submenuItem('group-remove', t('removeFromGroup'), () => runGroupMove(menu.workspace.workspaceId, null)));
+            itemCount += 1;
+          }
+        }
+        items.push(submenuItem('group-new', t('newGroup'), () => {
+          const service = ctx.get('workspaceGroups');
+          if (service === undefined || service === null) return;
+          setSubmenuOpen(false);
+          setMenu(null);
+          service.openCreateDialog(menu.workspace.workspaceId);
+        }, status !== 'ready'));
+        itemCount += 1;
+        const submenuHeight = itemCount * 30 + 8;
+        let left = menu.left + MENU_WIDTH + 4;
+        if (left + MENU_WIDTH > window.innerWidth - 8) left = menu.left - MENU_WIDTH - 4;
+        left = Math.max(8, Math.min(left, window.innerWidth - MENU_WIDTH - 8));
+        const top = Math.max(8, Math.min(menu.top, window.innerHeight - submenuHeight - 8));
+        return h('div', { ref: submenuRef, role: 'menu', style: { ...menuStyle, left, top } }, items);
+      };
+
       const menuFavorite = menu !== null && favorites.includes(menu.workspace.workspaceId);
 
       return h(React.Fragment, null,
@@ -344,10 +456,30 @@ window.__ModuleLoader__.load({
           menuItem('favorite', menuFavorite ? t('removeFavorite') : t('addFavorite'), () => {
             toggleFavorite(menu.workspace.workspaceId);
           }),
+          hasGroupsService ? h('button', {
+            type: 'button',
+            role: 'menuitem',
+            'aria-haspopup': 'menu',
+            'aria-expanded': submenuOpen,
+            style: {
+              ...itemStyle,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              background: hover === 'move' ? 'var(--dsw-alias-interactive-bg-hover)' : 'transparent',
+            },
+            onMouseEnter: () => {
+              setHover('move');
+              setSubmenuOpen(true);
+            },
+            onMouseLeave: () => setHover(null),
+            onClick: () => setSubmenuOpen(true),
+          }, t('moveToGroup'), h('span', { 'aria-hidden': 'true' }, '▸')) : null,
           menuItem('rename', t('rename'), () => {
             setRename({ workspace: menu.workspace, value: menu.workspace.title, error: null, busy: false });
             setMenu(null);
           })),
+        renderGroupSubmenu(),
         rename === null ? null : h('div', {
           style: layerStyle,
           onPointerDown: (event) => { if (event.target === event.currentTarget) setRename(null); },

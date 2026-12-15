@@ -65,4 +65,4 @@ updated: 2026-12-15
 - Client：新增客户端服务 `workspaceGroups`；`shell.overlay` 承载分组标题/DOM 同步、菜单与对话框。
 - 宿主 DOM/存储契约：侧栏列表、工作区分组 section、搜索结果行、`data-row-key`、`[data-sidebar-list-area]`、`dsh.workspace.view.v5` 中的 `groupBy`。
 - 浏览器本地：`localStorage` 的折叠状态键（见方案）。
-- 风险：宿主改版可能破坏 DOM 钩子或视图模式读取；项目行拖拽由插件接管以支持拖入分组，需保留项目排序行为；搜索结果是会话级且没有行 id，需按工作区标签映射（宿主标题唯一）。
+- 风险：宿主改版可能破坏 DOM 钩子或视图模式读取；项目行拖拽由插件接管以支持拖入分组，需保留项目排序行为；搜索结果是会话级且没有行 id，需按工作区标签映射，标题重复时存在歧义。

@@ -4,7 +4,7 @@ slug: workspace-groups
 title: 工作区分组
 size: M
 size_reason: 新增插件与 Host 持久化，需要改动 workspace-menu 集成菜单，并在宿主侧栏 DOM 上做分组增强；跨两个包、需方案决策，但无 DB/公开 API，卸载可回滚。
-status: G2
+status: G4
 release: 0.1.0
 owner: "@sutpc"
 created: 2026-12-15
@@ -26,8 +26,8 @@ updated: 2026-12-15
 |---|---|---|---|---|
 | G1 | 2026-12-15 | M：新插件 + Host 存储 + 菜单集成 + 侧栏 DOM 增强 | 自检 | 本文件与 [01](01-requirement.md) |
 | G2 | 2026-12-15 | 需求确认（含 4 项边界「按推荐」） | 用户（对话） | [01](01-requirement.md) 验收标准 |
-| G3 | — | 待方案与决策确认 | 待人工 | [02](02-plan.md)、[03](03-decision.md) |
-| G4 | — | 待实现 | 自检 | [04](04-task.md) |
+| G3 | 2026-12-15 | 方案与决策确认 | 用户（对话，确认） | [02](02-plan.md)、[03](03-decision.md) |
+| G4 | 2026-12-15 | 实现与自测完成，待 G5 验收 | 自检 | [04](04-task.md)、[05](05-acceptance.md) |
 | G5 | — | 待验收 | 待人工 | [05](05-acceptance.md) |
 | G6 | — | 待上线 | 自检 | [06](06-release.md) |
 

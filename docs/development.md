@@ -11,7 +11,7 @@ docs/reference/    带时效的宿主契约与本地环境事实
 docs/decisions/    ADR
 docs/plugins/      已交付插件的实现说明
 docs/_templates/   需求模板
-scripts/           check.mjs
+scripts/           check.mjs、workspace-groups-state.mjs、workspace-groups-client.mjs
 .agents/skills/    项目内 S2D 脚本副本
 AGENTS.md          本仓库的 agent 规则
 ```
@@ -26,6 +26,7 @@ AGENTS.md          本仓库的 agent 规则
 npm run docs:index    # 重建 docs/spec/README.md 的索引块
 npm run docs:check    # 结构、front matter、reference 时效、ADR、链接
 npm run check         # 各插件入口的语法检查
+npm run test:workspace-groups
 ```
 
 ## 热更新
@@ -41,5 +42,6 @@ npm run check         # 各插件入口的语法检查
 - [对话内搜索（chat-search）](plugins/chat-search.md)
 - [Git 分支速览（git-branch-pill）](plugins/git-branch-pill.md)
 - [工作区右键菜单（workspace-menu）](plugins/workspace-menu.md)
+- [工作区分组（workspace-groups）](plugins/workspace-groups.md)
 
 要新写插件，复制任一 `packages/<name>` 目录再改名；结构见上面的目录说明。提交前跑 `npm run check` 与 `npm run docs:check`。

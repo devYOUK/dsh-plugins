@@ -10,9 +10,10 @@
 |---|---|---|
 | 对话内搜索 / In-conversation Search | `@local/dsh-chat-search` | `Ctrl+F` 在会话正文里搜索：高亮、历史、毛玻璃搜索条，可选折叠过程搜索 |
 | Git 分支速览 / Git Branch Glance | `@local/dsh-git-branch-pill` | 输入框状态行里的分支与改动统计 pill |
-| 工作区右键菜单 / Workspace Context Menu | `@local/dsh-workspace-menu` | 右键工作区行：用文件资源管理器打开、重命名 |
+| 工作区右键菜单 / Workspace Context Menu | `@local/dsh-workspace-menu` | 右键工作区行：用文件资源管理器打开、收藏、移动到分组、重命名 |
+| 工作区分组 / Workspace Groups | `@local/dsh-workspace-groups` | 侧栏工作区的自定义分组：菜单与拖拽改组、组排序、折叠、搜索态分组 |
 
-三个插件都面向当前 DSH Web 客户端，依赖宿主提供的 slot 与服务（`conversation.composer.dock`、`plugins.row.config`、`shell.overlay`、`ctx.configForms`），DSH 大版本升级后可能需要小幅适配。
+四个插件都面向当前 DSH Web 客户端，依赖宿主提供的 slot 与服务（`conversation.composer.dock`、`plugins.row.config`、`shell.overlay`、`ctx.configForms`、`storageDomain`），DSH 大版本升级后可能需要小幅适配。
 
 ## 对话内搜索（chat-search）
 
@@ -48,6 +49,17 @@
 
 点击菜单外、按 `Esc`、滚动或窗口失焦都会关闭菜单。它只对工作区行生效；在其他地方右键仍是应用自己的菜单。
 
+## 工作区分组（workspace-groups）
+
+把侧栏的项目（工作区）整理成自定义分组。一个分组可以放多个项目，一个项目最多属于一个分组，新项目默认未分组。
+
+- 右键项目 → **移动到分组**：子菜单按分组顺序列出已有分组，提供 **新建分组…**（创建分组并把当前项目移入），项目在组内时显示 **移出分组**。
+- 右键分组标题可新建空分组、重命名或删除；删除会弹确认，组内项目回到未分组，项目本身不会删除。
+- 把项目行拖到分组标题上可移入该组，拖到 **未分组** 标题上可移出。拖分组标题调整分组顺序；把项目拖到另一个项目行仍保留宿主的项目排序。
+- 空分组保留。**未分组** 放在所有分组之后；没有未分组项目时隐藏。
+- 分组定义、顺序与成员关系存 Host；折叠状态按浏览器保存。自定义分组只在宿主 **按工作区** 视图生效，**按工作区树** 与 **单列表** 保持宿主原样。
+- 搜索时保留分组：没有命中项的分组隐藏，命中的分组展开，清空搜索后恢复搜索前的折叠状态。
+
 ## 安装
 
 ### 前置
@@ -61,7 +73,7 @@
 2. 点 **添加插件**，展开箭头菜单，选择 **安装第三方插件**。
 3. 填入某个包目录的绝对路径，例如 `<repo>\packages\chat-search`，点 **安装**。
 4. 安装完成后点 **立即启用**。
-5. 需要分支 pill 和工作区右键菜单的话，对 `<repo>\packages\git-branch-pill`、`<repo>\packages\workspace-menu` 重复以上步骤。
+5. 需要分支 pill、工作区右键菜单和工作区分组的话，对 `<repo>\packages\git-branch-pill`、`<repo>\packages\workspace-menu`、`<repo>\packages\workspace-groups` 重复以上步骤。
 
 插件页会替你完成安装、选中 bundle 和 profile 重组。
 
@@ -71,16 +83,18 @@
 dsh plugin --profile desktop add <repo>\packages\chat-search
 dsh plugin --profile desktop add <repo>\packages\git-branch-pill
 dsh plugin --profile desktop add <repo>\packages\workspace-menu
+dsh plugin --profile desktop add <repo>\packages\workspace-groups
 ```
 
 `dsh plugin add` 只改 profile 清单，所以装完要重启 DSH（或触发一次 profile 重组），然后在插件页确认所有 bundle 及其行都已打开。
 
 ### 验证
 
-- 插件页里 **对话内搜索**、**Git 分支速览** 与 **工作区右键菜单** 显示为已安装、已启用。
+- 插件页里 **对话内搜索**、**Git 分支速览**、**工作区右键菜单** 与 **工作区分组** 显示为已安装、已启用。
 - `Ctrl+F` 能打开搜索条，输入关键词有高亮，配置页显示三个字段。
 - 输入框状态行出现分支 pill，点击能弹出浮层。
-- 右键工作区行能弹出两项菜单。
+- 右键工作区行能弹出工作区菜单；启用分组插件时包含 **移动到分组**。
+- 侧栏出现分组标题；有未分组项目时显示 **未分组** 标题。
 
 ## 卸载
 
@@ -90,6 +104,7 @@ dsh plugin --profile desktop add <repo>\packages\workspace-menu
 dsh plugin --profile desktop remove @local/dsh-chat-search
 dsh plugin --profile desktop remove @local/dsh-git-branch-pill
 dsh plugin --profile desktop remove @local/dsh-workspace-menu
+dsh plugin --profile desktop remove @local/dsh-workspace-groups
 ```
 
 之后重启 DSH。配置写在 profile patch（`.dsh/profiles/<profile>/cordis.patch.yml`）里，不在包内，所以卸载不会删掉它；想要干净的状态，手动删掉 `- id: chat-search` 那一段。
@@ -98,6 +113,7 @@ dsh plugin --profile desktop remove @local/dsh-workspace-menu
 
 - 配置：上面的 profile patch，`- id: chat-search` 段。
 - 搜索历史：`localStorage` 的 `dsh-chat-search:history`（按浏览器，最多 20 条）。
+- 工作区分组：Host 存储域 `workspace_groups`（分组、顺序、成员关系）；分组折叠状态：`localStorage` 的 `dsh-workspace-groups:collapsed`。
 
 ## 文档
 

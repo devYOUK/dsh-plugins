@@ -14,6 +14,9 @@
 - 打开目录：`ctx.remote.session.openWorkspacePath({ path })`，返回 `{ ok: true }` 信封；失败可能是 `ok: false` 或抛错，两种都转成底部 toast。该 Remote 要求 Host 能把路径映射到本机，远程/容器部署会被拒绝。
 - 收藏：工作区 id 数组存在 `localStorage` 的 `dsh-workspace-menu:favorites`。收藏时给行元素加 `data-workspace-favorite="true"`，注入的样式 `[data-workspace-favorite="true"] [class*="title"]{color:var(--dsw-alias-state-business-primary);font-weight:600}` 把名称染成主题蓝并加粗；取消收藏移除属性。侧栏用 MutationObserver 监听，行重建后重新打标。
 - 重命名：自绘对话框（`role="dialog"`），输入框预填当前标题并聚焦，提交调用 `ctx.workspaces.rename(workspaceId, title)`；空白值禁用提交，服务失败时保留对话框并在下方显示原因。
+- 移动到分组（可选）：若客户端存在另一个插件提供的 `workspaceGroups` 服务（通过 `ctx.get('workspaceGroups')` 读取），主菜单追加「移动到分组」。子菜单按 Host 顺序列出分组、当前项目所在组打勾禁用，提供「新建分组…」和按成员关系出现的「移出分组」；「新建分组…」打开 workspace-groups 的对话框并传入当前 workspaceId。服务不存在（分组插件关闭/未安装）时不显示该项，原有三项菜单保持不变。
+
+菜单高度预留了第四项的 160px 夹紧余量；打开分组子菜单时主菜单仍停在其右侧，子菜单按视口夹紧。失败提示由 workspace-groups 的 overlay toast 显示（`service.reportError`），本插件不重复提示。
 
 ## 关闭与提示
 
@@ -23,5 +26,6 @@
 
 - 依赖宿主 DOM 属性而非公开 slot；升级后若 `data-row-key` 改名，右键菜单不再出现。
 - 收藏染色依赖工作区标题元素的 class 含 `title`（CSS Modules 产物形如 `_title_xxx_1`）。宿主的命名策略改变时颜色会失效，但收藏数据仍保留在 localStorage。
+- 「移动到分组」只在 workspace-groups 插件启用且客户端服务就绪时出现；服务加载失败时子菜单显示失败状态，新建分组按钮禁用。菜单子项跟随分组顺序变化通过服务订阅更新。
 - 重命名绕过宿主自己的重命名对话框，因此没有重名/默认名称校验；需要时由 `workspaces.rename` 的 Host 侧规则兜底。
 - 菜单层级 `z-index: 1200`，重命名遮罩 `1300`，toast `1400`；宿主若新增更高层浮层需同步调整。
