@@ -60,6 +60,8 @@ Right-click a workspace row in the sidebar:
 - **Add to favorites / Remove from favorites** — a favorited workspace name is
   tinted with the DSH theme blue and set in semibold; the choice is stored per
   browser.
+- **Move to group** — when the workspace-groups plugin is enabled, opens a
+  two-item submenu: **New group** and **Remove from current group**.
 - **Rename** — opens a small dialog prefilled with the current title and saves
   through the workspace service.
 
@@ -72,10 +74,11 @@ Organize sidebar projects (workspaces) into custom groups. A group can contain
 several projects; a project belongs to at most one group, and new projects
 start ungrouped.
 
-- Right-click a workspace and choose **Move to group**: the submenu lists the
-  groups in order, offers **New group…** (creates a group and moves the current
-  project into it), and shows **Remove from group** when the project belongs to
-  one.
+- Right-click a workspace and choose **Move to group**. Its submenu has exactly
+  two items: **New group** (creates a group and moves the current project into
+  it) and **Remove from current group** (returns the project to Ungrouped;
+  disabled when the project is not in a group). Moving a project to an existing
+  group is done only by dragging it onto that group's header.
 - Right-click a group header to create an empty group, rename it, or delete it.
   Deleting asks for confirmation; its projects return to Ungrouped and are not
   removed.

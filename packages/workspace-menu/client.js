@@ -16,11 +16,9 @@ window.__ModuleLoader__.load({
     const zh = {
       openInExplorer: '用文件资源管理器打开',
       moveToGroup: '移动到分组',
+      newGroup: '新建分组',
+      removeFromGroup: '移出当前分组',
       moveFailed: '移动分组失败：{message}',
-      newGroup: '新建分组…',
-      removeFromGroup: '移出分组',
-      groupLoading: '分组加载中…',
-      groupLoadFailed: '分组加载失败',
       addFavorite: '添加收藏',
       removeFavorite: '取消收藏',
       rename: '重命名',
@@ -37,11 +35,9 @@ window.__ModuleLoader__.load({
     const en = {
       openInExplorer: 'Open in File Explorer',
       moveToGroup: 'Move to group',
+      newGroup: 'New group',
+      removeFromGroup: 'Remove from current group',
       moveFailed: 'Failed to move group: {message}',
-      newGroup: 'New group…',
-      removeFromGroup: 'Remove from group',
-      groupLoading: 'Loading groups…',
-      groupLoadFailed: 'Failed to load groups',
       addFavorite: 'Add to favorites',
       removeFavorite: 'Remove from favorites',
       rename: 'Rename',
@@ -408,39 +404,19 @@ window.__ModuleLoader__.load({
 
       const renderGroupSubmenu = () => {
         if (!hasGroupsService || menu === null) return null;
-        const status = groupsState === null ? 'loading' : groupsState.status;
-        const groups = groupsState === null ? [] : groupsState.groups;
-        const membership = groupsState === null ? null : (groupsState.memberships[menu.workspace.workspaceId] ?? null);
-        const items = [];
-        let itemCount = 0;
-        if (status !== 'ready') {
-          items.push(submenuItem('group-status', status === 'loading' ? t('groupLoading') : t('groupLoadFailed'), null, true));
-          itemCount += 1;
-        } else {
-          for (const group of groups) {
-            const checked = membership === group.id;
-            items.push(submenuItem(
-              `group:${group.id}`,
-              (checked ? '✓ ' : '') + group.name,
-              () => runGroupMove(menu.workspace.workspaceId, group.id),
-              checked,
-            ));
-            itemCount += 1;
-          }
-          if (membership !== null) {
-            items.push(submenuItem('group-remove', t('removeFromGroup'), () => runGroupMove(menu.workspace.workspaceId, null)));
-            itemCount += 1;
-          }
-        }
-        items.push(submenuItem('group-new', t('newGroup'), () => {
-          const service = ctx.get('workspaceGroups');
-          if (service === undefined || service === null) return;
-          setSubmenuOpen(false);
-          setMenu(null);
-          service.openCreateDialog(menu.workspace.workspaceId);
-        }, status !== 'ready'));
-        itemCount += 1;
-        const submenuHeight = itemCount * 30 + 8;
+        const ready = groupsState !== null && groupsState.status === 'ready';
+        const membership = ready ? (groupsState.memberships[menu.workspace.workspaceId] ?? null) : null;
+        const items = [
+          submenuItem('group-new', t('newGroup'), () => {
+            const service = ctx.get('workspaceGroups');
+            if (service === undefined || service === null) return;
+            setSubmenuOpen(false);
+            setMenu(null);
+            service.openCreateDialog(menu.workspace.workspaceId);
+          }, !ready),
+          submenuItem('group-remove', t('removeFromGroup'), () => runGroupMove(menu.workspace.workspaceId, null), !ready || membership === null),
+        ];
+        const submenuHeight = 68;
         let left = menu.left + MENU_WIDTH + 4;
         if (left + MENU_WIDTH > window.innerWidth - 8) left = menu.left - MENU_WIDTH - 4;
         left = Math.max(8, Math.min(left, window.innerWidth - MENU_WIDTH - 8));

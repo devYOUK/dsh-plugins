@@ -28,7 +28,7 @@ updated: 2026-12-15
 - Client 在 apply 中提供 `ctx.provide('workspaceGroups', service)`，供自身 UI 与 `workspace-menu` 可选使用。
 - 服务维护 `{ status: 'loading' | 'ready' | 'error', groups, memberships, dialog, lastError }` 快照，提供 `getSnapshot()` / `subscribe()`。
 - 启动时通过 `connection.rpc.call('/api', 'workspaceGroups/state', ...)` 拉取状态；所有修改调用对应 Remote 方法，成功后用返回值更新快照，失败保留旧状态并记录错误。
-- 对话框请求（`openCreateDialog(workspaceId?)`、`openRenameDialog(groupId)`、`openDeleteDialog(groupId)`）也经服务快照传递，由分组插件的 UI 渲染；`workspace-menu` 的「新建分组…」只负责调用 `openCreateDialog(workspaceId)`。
+- 对话框请求（`openCreateDialog(workspaceId?)`、`openRenameDialog(groupId)`、`openDeleteDialog(groupId)`）也经服务快照传递，由分组插件的 UI 渲染；`workspace-menu` 二级菜单的「新建分组」只负责调用 `openCreateDialog(workspaceId)`。
 - `workspace-menu` 通过 `ctx.get('workspaceGroups')` 可选读取服务；服务不存在时菜单保持原有三项，不显示分组入口。
 
 ### 3. 侧栏 DOM 增强
@@ -66,16 +66,15 @@ updated: 2026-12-15
 
 ### 6. 菜单集成（workspace-menu）
 
-- `workspace-menu` 的右键菜单追加「移动到分组」子菜单（仅在服务可用时）：
-  - 列出当前分组（按顺序；当前项目所在组可标出，选择同组为无操作/禁用）；
-  - 「新建分组…」→ `workspaceGroups.openCreateDialog(workspaceId)`；
-  - 「移出分组」仅在项目属于某组时出现。
-- 子菜单在打开时读取服务快照；分组数据变化时若菜单还开着应刷新；选择分组后关闭主菜单并等待结果。失败用插件既有 toast/错误提示，不关闭前先假装成功。
+- `workspace-menu` 的右键菜单追加「移动到分组」二级菜单（仅在服务可用时），固定只有两项：
+  - 「新建分组」→ `workspaceGroups.openCreateDialog(workspaceId)`（创建分组并移入当前项目）；
+  - 「移出当前分组」→ `workspaceGroups.moveWorkspace(workspaceId, null)`（回到未分组；当前项目未分组时禁用，服务未就绪时两项均禁用）。
+- 子菜单不列出已有分组；项目在分组之间的移动只能靠拖拽。子菜单在打开时读取服务快照；点击后关闭主菜单。失败用分组插件 overlay 的 toast，不预先假装成功。
 - 菜单本地化字符串补充 zh/en；`workspace-menu` 自身不硬注入新服务，关闭分组插件时保持原行为。
 
 ### 7. 错误与加载
 
-- 客户端服务 `loading` 时菜单的「移动到分组」显示加载/禁用（或暂不出现）；`error` 时在分组界面显示可见错误，操作失败保留原状态。
+- 客户端服务 `loading/error` 时二级菜单两项禁用；错误在分组界面/overlay 显示，操作失败保留原状态。
 - Host 不可用、存储域打开失败、写入被拒都返回错误码并让客户端提示；不吞掉异常。
 - 多个浏览器标签页不做实时推送；当前页通过自身写入更新。刷新页面/重启 DSH 后从 Host 读取最新状态。
 

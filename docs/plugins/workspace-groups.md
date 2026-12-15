@@ -7,7 +7,7 @@
 - `packages/workspace-groups/index.js`：Host 服务 `workspaceGroups`（`TypertRemoteService`），打开 storage domain `workspace_groups`，暴露 `state/createGroup/renameGroup/deleteGroup/moveWorkspace/reorderGroups`。
 - `packages/workspace-groups/state.js`：纯状态操作与校验（名称、成员、顺序、清理），Host 与脚本测试共用。
 - `packages/workspace-groups/client.js`：客户端 `workspaceGroups` 服务（`ctx.provide`）、`shell.overlay` 条目 `workspace-groups`（`order: 30`），负责侧栏 DOM 增强、菜单、对话框与拖拽。
-- `packages/workspace-menu/client.js`：在已有右键菜单里可选显示「移动到分组」子菜单。
+- `packages/workspace-menu/client.js`：在已有右键菜单里可选显示「移动到分组」二级菜单（固定两项：新建分组 / 移出当前分组）。
 
 ## Host 契约
 
@@ -53,8 +53,7 @@
 
 ## 菜单集成（workspace-menu）
 
-- `workspace-menu` 用 `ctx.get('workspaceGroups')` 可选发现分组服务。服务存在时在主菜单显示「移动到分组」；悬停/点击展开子菜单。
-- 子菜单按顺序列出分组（当前组打勾并禁用），提供「新建分组…」（调用 `openCreateDialog(workspaceId)`）和按成员关系出现的「移出分组」；移动调用 `moveWorkspace`，失败交给 `reportError` 在分组插件 overlay 中显示 toast。
+- `workspace-menu` 用 `ctx.get('workspaceGroups')` 可选发现分组服务。服务存在时在主菜单显示「移动到分组」；悬停/点击展开固定两项的二级菜单：「新建分组」调用 `openCreateDialog(workspaceId)`，「移出当前分组」调用 `moveWorkspace(workspaceId, null)`。二级菜单不列出已有分组，项目在分组间移动只走拖拽；项目未分组时「移出当前分组」禁用，服务未就绪时两项都禁用；失败交给 `reportError` 在分组插件 overlay 中显示 toast。
 - 服务加载中/失败时子菜单显示状态并将新建分组禁用；服务不存在/分组插件关闭时，主菜单保持原有打开/收藏/重命名三项。
 
 ## 风险与限制
