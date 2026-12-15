@@ -201,7 +201,6 @@ window.__ModuleLoader__.load({
       '[data-wg-header][data-wg-dragging="1"]{opacity:.55;}',
       '[data-wg-chevron]{display:inline-flex;width:16px;height:20px;align-items:center;justify-content:center;color:var(--dsw-alias-label-tertiary);flex:none;transition:transform .15s ease;}',
       '[data-wg-header][data-wg-collapsed="1"] [data-wg-chevron]{transform:rotate(-90deg);}',
-      '[data-wg-icon]{display:inline-flex;width:16px;height:20px;align-items:center;justify-content:center;color:var(--dsw-alias-label-tertiary);flex:none;}',
       '[data-wg-name]{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}',
       '[data-wg-section]{position:relative;}',
       '[data-wg-section][data-wg-drop="before"]::before,[data-wg-section][data-wg-drop="after"]::after{content:"";position:absolute;left:8px;right:8px;height:2px;border-radius:1px;background:var(--dsw-alias-state-business-primary);z-index:3;}',
@@ -210,7 +209,6 @@ window.__ModuleLoader__.load({
     ].join('');
 
     const CHEVRON_SVG = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    const GROUP_ICON_SVG = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h3.8l1.1 1.2h6.1v6.3h-11V4.5Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>';
 
     function messageOf(error) {
       return String((error && error.message) || error);
@@ -421,13 +419,9 @@ window.__ModuleLoader__.load({
       chevron.setAttribute('data-wg-chevron', '1');
       chevron.setAttribute('aria-hidden', 'true');
       chevron.innerHTML = CHEVRON_SVG;
-      const icon = document.createElement('span');
-      icon.setAttribute('data-wg-icon', '1');
-      icon.setAttribute('aria-hidden', 'true');
-      icon.innerHTML = GROUP_ICON_SVG;
       const name = document.createElement('span');
       name.setAttribute('data-wg-name', '1');
-      header.append(chevron, icon, name);
+      header.append(chevron, name);
       return header;
     }
 
