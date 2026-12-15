@@ -17,10 +17,11 @@
 <!-- spec-index:start -->
 ## 状态看板
 
-共 4 个需求。
+共 5 个需求。
 
 | 状态 | 含义 | 数量 |
 | --- | --- | --- |
+| G2 | 需求已确认 | 1 |
 | released | 已发布 | 4 |
 
 ## 需求列表
@@ -31,4 +32,5 @@
 | [spec-0002](spec-0002-process-search/README.md) | 折叠过程正文的搜索与自动展开 | S | released | 0.1.0 |
 | [spec-0003](spec-0003-git-branch-pill/README.md) | Git 分支速览 | S | released | 0.1.0 |
 | [spec-0004](spec-0004-workspace-menu/README.md) | 工作区右键菜单 | S | released | 0.1.0 |
+| [spec-0005](spec-0005-workspace-groups/README.md) | 工作区分组 | M | G2 | 0.1.0 |
 <!-- spec-index:end -->
