@@ -53,7 +53,7 @@
 
 ## 菜单集成（workspace-menu）
 
-- `workspace-menu` 用 `ctx.get('workspaceGroups')` 可选发现分组服务。服务存在时在主菜单显示「移动到分组」；悬停/点击展开固定两项的二级菜单：「新建分组」调用 `openCreateDialog(workspaceId)`，「移出当前分组」调用 `moveWorkspace(workspaceId, null)`。二级菜单不列出已有分组，项目在分组间移动只走拖拽；项目未分组时「移出当前分组」禁用，服务未就绪时两项都禁用；失败交给 `reportError` 在分组插件 overlay 中显示 toast。
+- `workspace-menu` 用 `ctx.get('workspaceGroups')` 可选发现分组服务。服务存在时在主菜单显示「移动到分组」；悬停/点击该项时展开固定两项的二级菜单，鼠标离开一级项及其子菜单后收起（子菜单嵌套在一级项 DOM 内，避免经过空隙时误收起）：「新建分组」调用 `openCreateDialog(workspaceId)`，「移出当前分组」调用 `moveWorkspace(workspaceId, null)`。二级菜单不列出已有分组，项目在分组间移动只走拖拽；项目未分组时「移出当前分组」禁用，服务未就绪时两项都禁用；失败交给 `reportError` 在分组插件 overlay 中显示 toast。
 - 服务加载中/失败时子菜单显示状态并将新建分组禁用；服务不存在/分组插件关闭时，主菜单保持原有打开/收藏/重命名三项。
 
 ## 风险与限制

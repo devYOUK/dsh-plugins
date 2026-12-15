@@ -211,7 +211,6 @@ window.__ModuleLoader__.load({
       const [favorites, setFavorites] = useState(loadFavorites);
       const renameOpen = rename !== null;
       const menuRef = useRef(null);
-      const submenuRef = useRef(null);
       const inputRef = useRef(null);
 
       useEffect(() => {
@@ -240,7 +239,6 @@ window.__ModuleLoader__.load({
         if (menu === null) return undefined;
         const onPointerDown = (event) => {
           if (menuRef.current !== null && menuRef.current.contains(event.target)) return;
-          if (submenuRef.current !== null && submenuRef.current.contains(event.target)) return;
           setMenu(null);
         };
         const onKeyDown = (event) => {
@@ -416,12 +414,18 @@ window.__ModuleLoader__.load({
           }, !ready),
           submenuItem('group-remove', t('removeFromGroup'), () => runGroupMove(menu.workspace.workspaceId, null), !ready || membership === null),
         ];
-        const submenuHeight = 68;
-        let left = menu.left + MENU_WIDTH + 4;
-        if (left + MENU_WIDTH > window.innerWidth - 8) left = menu.left - MENU_WIDTH - 4;
-        left = Math.max(8, Math.min(left, window.innerWidth - MENU_WIDTH - 8));
-        const top = Math.max(8, Math.min(menu.top, window.innerHeight - submenuHeight - 8));
-        return h('div', { ref: submenuRef, role: 'menu', style: { ...menuStyle, left, top } }, items);
+        const placeLeft = menu.left + MENU_WIDTH * 2 > window.innerWidth - 8;
+        return h('div', {
+          role: 'menu',
+          style: {
+            ...menuStyle,
+            position: 'absolute',
+            left: placeLeft ? 'auto' : '100%',
+            right: placeLeft ? '100%' : 'auto',
+            top: 0,
+            zIndex: 1201,
+          },
+        }, items);
       };
 
       const menuFavorite = menu !== null && favorites.includes(menu.workspace.workspaceId);
@@ -432,30 +436,36 @@ window.__ModuleLoader__.load({
           menuItem('favorite', menuFavorite ? t('removeFavorite') : t('addFavorite'), () => {
             toggleFavorite(menu.workspace.workspaceId);
           }),
-          hasGroupsService ? h('button', {
-            type: 'button',
-            role: 'menuitem',
-            'aria-haspopup': 'menu',
-            'aria-expanded': submenuOpen,
-            style: {
-              ...itemStyle,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              background: hover === 'move' ? 'var(--dsw-alias-interactive-bg-hover)' : 'transparent',
-            },
+          hasGroupsService ? h('div', {
+            style: { position: 'relative' },
             onMouseEnter: () => {
               setHover('move');
               setSubmenuOpen(true);
             },
-            onMouseLeave: () => setHover(null),
-            onClick: () => setSubmenuOpen(true),
-          }, t('moveToGroup'), h('span', { 'aria-hidden': 'true' }, '▸')) : null,
+            onMouseLeave: () => {
+              setHover(null);
+              setSubmenuOpen(false);
+            },
+          },
+            h('button', {
+              type: 'button',
+              role: 'menuitem',
+              'aria-haspopup': 'menu',
+              'aria-expanded': submenuOpen,
+              style: {
+                ...itemStyle,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                background: hover === 'move' ? 'var(--dsw-alias-interactive-bg-hover)' : 'transparent',
+              },
+              onClick: () => setSubmenuOpen(true),
+            }, t('moveToGroup'), h('span', { 'aria-hidden': 'true' }, '▸')),
+            submenuOpen ? renderGroupSubmenu() : null) : null,
           menuItem('rename', t('rename'), () => {
             setRename({ workspace: menu.workspace, value: menu.workspace.title, error: null, busy: false });
             setMenu(null);
           })),
-        renderGroupSubmenu(),
         rename === null ? null : h('div', {
           style: layerStyle,
           onPointerDown: (event) => { if (event.target === event.currentTarget) setRename(null); },
