@@ -33,4 +33,5 @@ updated: 2026-12-16
 - 现象：右键「用文件资源管理器打开」失败。
 - 原因：DSH 将原生桌面文件操作从 `session` 命名空间迁到 `desktopFiles`；旧 `session/openWorkspacePath` 已不再提供。
 - 修复：客户端改为 `ctx.remote.desktopFiles.open({ path: workspace.path })`，inject 改为 `remote.desktopFiles`。
-- 验证：`node --check`、`npm run check`、`docs:check` 通过；客户端热替换后 slot 仍 active。实际打开行为需在桌面应用右键验证。
+- 验证：`node --check`、`npm run check`、`docs:check` 通过；客户端热替换后 slot 仍 active。
+- 用户确认：2026-12-16 用户回复「OK，我确认成功了」，右键「用文件资源管理器打开」实机通过。
