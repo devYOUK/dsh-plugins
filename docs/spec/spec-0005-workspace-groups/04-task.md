@@ -1,6 +1,6 @@
 ---
 id: spec-0005
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # 任务
@@ -17,7 +17,7 @@ updated: 2026-12-15
 - [x] 非目标视图（按工作区树/单列表）下不注入分组的门控
 - [x] 纯逻辑断言与客户端接线测试、`npm run check`、`npm run docs:check`
 - [x] 安装 bundle 并确认 Host 行与客户端 slot active；客户端热替换验证
-- [ ] G5：用户实机验收并回写 `05-acceptance.md`、Gate log、README 与相关 reference
+- [x] G5：用户实机验收并回写 `05-acceptance.md`、Gate log、README 与相关 reference（2026-12-16 用户认可分组功能）
 - [x] 更新根 README/开发文档与 S2D 索引
 - [x] 按 2026-12-15 反馈把「移动到分组」改为固定两项的二级菜单（新建分组 / 移出当前分组），组间移动只保留拖拽
 - [x] 二级菜单改为仅 hover/点击「移动到分组」时展开，鼠标离开一级项和子菜单后收起
