@@ -1,6 +1,6 @@
 ---
 owner: "@sutpc"
-last_verified: 2026-12-15
+last_verified: 2026-12-16
 review_interval_days: 90
 source:
   - "app.asar/dsh/node_modules/@deepseek-ai/dsh-client-ui-workspace/lib/client.js"
@@ -9,12 +9,13 @@ source:
   - "app.asar/dsh/node_modules/@deepseek-ai/dsh-storage-domain/lib/index.js"
   - "app.asar/dsh/node_modules/@deepseek-ai/dsh-api-gateway/lib/index.js"
   - "app.asar/dsh/node_modules/@deepseek-ai/dsh-typert-protocol/lib/index.js"
+  - "DSH 内置升级指南：Migrate native desktop file actions（session → desktopFiles）"
   - "cordis_inspect_query：Slots / Service / Config"
 ---
 
 # DSH 插件契约速查
 
-本仓库插件依赖的宿主表面。核对日期 2026-12-15；超过 90 天需重新验证。
+本仓库插件依赖的宿主表面。核对日期 2026-12-16；超过 90 天需重新验证。
 
 ## Slots
 
@@ -31,7 +32,7 @@ source:
 |---|---|
 | `ctx.configForms` | `get(entryId)` → 共享表单；`getSnapshot()` / `mutate(ops, revision)` |
 | `ctx.workspaces` | `rename(workspaceId, title)`、`create({ path })`、`insertBefore(workspaceId, beforeWorkspaceId?)` |
-| `ctx.remote.session` | `openWorkspacePath({ path, action? })` → `{ ok }` 信封 |
+| `ctx.remote.desktopFiles` | `open({ path, action? })` → RemoteResult；`session/openWorkspacePath` 已迁移至此 |
 | `ctx.locale` | `bind(ns)`、`register(ns, { zh, en })` |
 | `ctx.get('workspaceGroups')` | 本仓库分组插件提供；`getSnapshot()` / `subscribe()` 与分组操作，非宿主内置 |
 

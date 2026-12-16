@@ -11,7 +11,7 @@
 
 ## 动作
 
-- 打开目录：`ctx.remote.session.openWorkspacePath({ path })`，返回 `{ ok: true }` 信封；失败可能是 `ok: false` 或抛错，两种都转成底部 toast。该 Remote 要求 Host 能把路径映射到本机，远程/容器部署会被拒绝。
+- 打开目录：`ctx.remote.desktopFiles.open({ path })`，返回 RemoteResult（`ok: true` 表示原生 opener 已接受路径）；失败可能是 `ok: false` 或抛错，两种都转成底部 toast。DSH 已把原生桌面文件操作从 `session` 命名空间迁到 `desktopFiles`（旧 `session/openWorkspacePath` 不再提供）。该 Remote 要求 Host 能把路径映射到本机，远程/容器部署会被拒绝。
 - 收藏：工作区 id 数组存在 `localStorage` 的 `dsh-workspace-menu:favorites`。收藏时给行元素加 `data-workspace-favorite="true"`，注入的样式 `[data-workspace-favorite="true"] [class*="title"]{color:var(--dsw-alias-state-business-primary);font-weight:600}` 把名称染成主题蓝并加粗；取消收藏移除属性。侧栏用 MutationObserver 监听，行重建后重新打标。
 - 重命名：自绘对话框（`role="dialog"`），输入框预填当前标题并聚焦，提交调用 `ctx.workspaces.rename(workspaceId, title)`；空白值禁用提交，服务失败时保留对话框并在下方显示原因。
 - 移动到分组（可选）：若客户端存在另一个插件提供的 `workspaceGroups` 服务（通过 `ctx.get('workspaceGroups')` 读取），主菜单追加「移动到分组」，悬停或点击该项时展开固定只有两项的二级菜单，鼠标离开一级项和子菜单后收起：「新建分组」打开 workspace-groups 的对话框并传入当前 workspaceId（创建分组、移入项目）；「移出当前分组」调用 `workspaceGroups.moveWorkspace(workspaceId, null)` 回到未分组。二级菜单作为一级项的 DOM 子节点，避免指针移向子菜单时因中间空隙而收起。二级菜单不列出已有分组，项目在分组之间移动只用拖拽。项目未分组时「移出当前分组」禁用；服务未就绪时两项都禁用。服务不存在（分组插件关闭/未安装）时不显示该项，原有菜单保持不变。

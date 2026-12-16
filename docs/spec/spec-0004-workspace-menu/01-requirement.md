@@ -1,6 +1,6 @@
 ---
 id: spec-0004
-updated: 2026-11-13
+updated: 2026-12-16
 ---
 
 # 需求
@@ -42,5 +42,5 @@ updated: 2026-11-13
 
 - slot：`shell.overlay`（`id: workspace-menu`）。
 - 宿主 DOM 契约：`data-row-key="workspace:<workspaceId>"`，标题元素 class 含 `title`。
-- 服务：`ctx.workspaces.rename`、`ctx.remote.session.openWorkspacePath`。
+- 服务：`ctx.workspaces.rename`、`ctx.remote.desktopFiles.open`（2026-12-16 DSH API 迁移；旧 `ctx.remote.session.openWorkspacePath` 已移除）。
 - 存储：`localStorage` 的 `dsh-workspace-menu:favorites`。

@@ -1,6 +1,6 @@
 ---
 id: spec-0004
-updated: 2026-11-13
+updated: 2026-12-16
 ---
 
 # 任务
@@ -17,3 +17,4 @@ updated: 2026-11-13
 - [x] 修复重命名输入框每次输入都被全选覆盖（focus/select 只在打开时执行）
 - [x] README、实现说明与看板更新
 - [x] `npm run check` 与文档检查通过
+- [x] 2026-12-16：把打开目录从已移除的 `session.openWorkspacePath` 迁到 `desktopFiles.open`

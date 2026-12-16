@@ -1,6 +1,6 @@
 ---
 id: spec-0004
-updated: 2026-11-13
+updated: 2026-12-16
 ---
 
 # 验收
@@ -28,3 +28,9 @@ updated: 2026-11-13
 - 修复：用 `renameOpen`（是否打开）作为依赖，只在弹窗打开时聚焦并全选一次；输入过程中不再触发。
 - 验证：`node --check` 与 `npm run check` 通过；客户端模块热替换后注册仍 active，实机输入待用户确认。
 
+## 2026-12-16 修复：打开工作区失败
+
+- 现象：右键「用文件资源管理器打开」失败。
+- 原因：DSH 将原生桌面文件操作从 `session` 命名空间迁到 `desktopFiles`；旧 `session/openWorkspacePath` 已不再提供。
+- 修复：客户端改为 `ctx.remote.desktopFiles.open({ path: workspace.path })`，inject 改为 `remote.desktopFiles`。
+- 验证：`node --check`、`npm run check`、`docs:check` 通过；客户端热替换后 slot 仍 active。实际打开行为需在桌面应用右键验证。

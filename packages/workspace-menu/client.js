@@ -326,7 +326,7 @@ window.__ModuleLoader__.load({
       const openFolder = async (workspace) => {
         setMenu(null);
         try {
-          const result = await ctx.remote.session.openWorkspacePath({ path: workspace.path });
+          const result = await ctx.remote.desktopFiles.open({ path: workspace.path });
           if (!result || result.ok !== true) {
             const failure = result && result.error;
             throw new Error((failure && (failure.code || failure.message)) || 'open-error');
@@ -493,7 +493,7 @@ window.__ModuleLoader__.load({
     }
 
     return {
-      inject: ['slots', 'workspaces', 'remote', 'remote.session', 'locale'],
+      inject: ['slots', 'workspaces', 'remote', 'remote.desktopFiles', 'locale'],
       apply(ctx) {
         const t = ctx.locale.bind(NS);
         ctx.effect(() => ctx.locale.register(NS, { zh: zh, en: en }), 'workspace-menu: dictionaries');
