@@ -7,8 +7,8 @@ updated: 2026-12-18
 
 - [x] 创建 `packages/deepseek-peak`：manifest、Host stub、patch、locale、icon、Client 模块
 - [x] 实现模型检测（`modelDirectories` 目录 store，DeepSeek provider/model 命中）
-- [x] 实现北京时间高峰/平峰纯函数与 2026–2027 法定节假日表
-- [x] 实现状态文字（高峰红、平峰蓝）和悬停/聚焦时间段提示
+- [x] 实现北京时间高峰/闲时纯函数与 2026–2027 法定节假日表
+- [x] 实现状态文字（高峰红、闲时蓝）和悬停/聚焦时间段提示
 - [x] 通过 CSS order 放到上下文指标右侧，并跟随宿主主题 token
 - [x] 增加 `npm run test:deepseek-peak` 断言与接线测试
 - [x] 更新根 README、开发文档、参考文档与 spec 索引

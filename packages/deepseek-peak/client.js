@@ -9,9 +9,9 @@ window.__ModuleLoader__.load({
 
     const zh = {
       peak: '高峰',
-      offpeak: '平峰',
+      offpeak: '闲时',
       peakRange: '高峰 · 工作日 09:00–12:00 / 14:00–18:00',
-      offpeakRange: '平峰 · 工作日 00:00–09:00 / 12:00–14:00 / 18:00–24:00；周末/节假日全天',
+      offpeakRange: '闲时 · 工作日 00:00–09:00 / 12:00–14:00 / 18:00–24:00；周末/节假日全天',
       priceSummary: '输入·命中 ¥{hit} · 输入·未命中 ¥{miss} · 输出 ¥{output}',
       priceUnit: '元/百万 tokens',
       priceUnavailable: '价格未内置',

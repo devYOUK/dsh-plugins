@@ -21,5 +21,5 @@
 - 已迁移 4 份规格（0001–0004），均为 S 级，状态 `released`，见 [`spec/README.md`](spec/README.md)。
 - 这些规格是交付后补录的；G5 已于 2026-11-13 由用户明确认可「全部 spec 验收通过」，G2 仍为补录记录。新需求按 `spec-workflow.md` 的门禁从 G1 开始。
 - `spec-0005-workspace-groups`（工作区分组，M 级）已通过用户验收并本地发布（`released`，0.1.0）。
-- `spec-0006-deepseek-peak`（DeepSeek 平峰/高峰，S 级）已实现并安装，当前 `G4`，待用户 G5 实机验收。
+- `spec-0006-deepseek-peak`（DeepSeek 闲时/高峰，S 级）已实现并安装，当前 `G4`，待用户 G5 实机验收。
 - 已知未实机验证的项记录在各 spec 的 `05-acceptance.md`。

@@ -131,7 +131,7 @@ assert.deepEqual(registrations[0].options, {
 });
 assert.equal(dictionaries.namespace, 'deepseek.peak');
 assert.equal(dictionaries.value.zh.peak, '高峰');
-assert.equal(dictionaries.value.zh.offpeak, '平峰');
+assert.equal(dictionaries.value.zh.offpeak, '闲时');
 
 console.log('ok   deepseek peak phases, holidays, prices and DeepSeek model detection');
 console.log('ok   client module registers conversation.composer.dock#deepseek-peak');

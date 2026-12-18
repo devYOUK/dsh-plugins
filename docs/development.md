@@ -42,7 +42,7 @@ npm run test:workspace-groups
 
 - [对话内搜索（chat-search）](plugins/chat-search.md)
 - [Git 分支速览（git-branch-pill）](plugins/git-branch-pill.md)
-- [DeepSeek 平峰/高峰（deepseek-peak）](plugins/deepseek-peak.md)
+- [DeepSeek 闲时/高峰（deepseek-peak）](plugins/deepseek-peak.md)
 - [工作区右键菜单（workspace-menu）](plugins/workspace-menu.md)
 - [工作区分组（workspace-groups）](plugins/workspace-groups.md)
 

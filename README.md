@@ -12,7 +12,7 @@ in the app; the source also doubles as a reference for writing your own.
 |---|---|---|
 | 对话内搜索 / In-conversation Search | `@local/dsh-chat-search` | `Ctrl+F` search over the transcript: highlights, history, glass-styled bar, optional folded-process search |
 | Git 分支速览 / Git Branch Glance | `@local/dsh-git-branch-pill` | Branch and diff-stat pill in the composer status row |
-| DeepSeek 平峰/高峰 / DeepSeek Peak Status | `@local/dsh-deepseek-peak` | Shows peak/off-peak and the current API price in the composer status row for DeepSeek models |
+| DeepSeek 闲时/高峰 / DeepSeek Peak Status | `@local/dsh-deepseek-peak` | Shows peak/off-peak and the current API price in the composer status row for DeepSeek models |
 | 工作区右键菜单 / Workspace Context Menu | `@local/dsh-workspace-menu` | Right-click a workspace row: open it in Explorer, favorite it, move it to a group, or rename it |
 | 工作区分组 / Workspace Groups | `@local/dsh-workspace-groups` | Custom groups for sidebar workspaces: menu and drag assignment, group order, collapse, grouped search |
 
@@ -54,7 +54,7 @@ status row, showing the current branch.
 
 ## DeepSeek Peak / Off-peak (deepseek-peak)
 
-Shows **高峰** or **平峰** in the composer status row (the 轮次 / usage /
+Shows **高峰** or **闲时** in the composer status row (the 轮次 / usage /
 context row) while the selected model is a DeepSeek model; it is hidden for
 other models.
 
@@ -156,12 +156,12 @@ are switched on in the Plugins page.
 
 ### Verify
 
-- The Plugins page lists **对话内搜索**, **Git 分支速览**, **DeepSeek 平峰/高峰**,
+- The Plugins page lists **对话内搜索**, **Git 分支速览**, **DeepSeek 闲时/高峰**,
   **工作区右键菜单** and **工作区分组** as installed and enabled.
 - `Ctrl+F` opens the search bar, typing highlights matches, and the 配置 page
   shows three fields.
 - The composer status row shows the branch pill; clicking it opens the popover.
-- With a DeepSeek model selected, the status row shows **高峰** or **平峰** to
+- With a DeepSeek model selected, the status row shows **高峰** or **闲时** to
   the right of the context indicator; hover shows the time range.
 - Right-clicking a workspace row opens the workspace menu, including
   **Move to group** when the grouping plugin is enabled.

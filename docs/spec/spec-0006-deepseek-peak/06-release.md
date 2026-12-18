@@ -7,7 +7,7 @@ updated: 2026-12-18
 
 ## 上线增量
 
-- 新增 `@local/dsh-deepseek-peak` bundle：仅在 DeepSeek 模型下的 composer 状态栏显示高峰/平峰文字，悬停显示时段范围与当前模型当前时段官方 API 价格。
+- 新增 `@local/dsh-deepseek-peak` bundle：仅在 DeepSeek 模型下的 composer 状态栏显示高峰/闲时文字，悬停显示时段范围与当前模型当前时段官方 API 价格。
 
 ## 验证
 
