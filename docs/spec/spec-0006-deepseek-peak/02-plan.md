@@ -13,7 +13,7 @@ updated: 2026-12-18
 4. 时段判断：纯函数把时间转换为北京时间（固定 UTC+8），按周一至周五、法定节假日表、两个高峰窗口判断。内置 2026–2027 年节假日日期区间。
 5. 定时刷新：组件每 30 秒更新当前时间，跨过时段边界后切换显示。
 6. UI：状态项使用与宿主统计 pill 相同的字号、行高和胶囊边界，只覆盖前景色（高峰 `--dsw-alias-state-error-primary`，平峰 `--dsw-alias-state-business-primary`）。宿主在 `.dock` 中把 slot 内容渲染在上下文指标之前；状态项根元素设置 CSS `order: 1`，上下文指标默认 `order: 0`，从而视觉上位于其右侧。
-7. 悬停提示：自绘 tooltip，使用 `useDocumentPortal()` 渲染到 document body，样式复用宿主 tooltip token（`--dsw-alias-tooltip-bg`、`--dsw-alias-tooltip-label`），在 hover 和键盘聚焦时显示当前时段范围及当前模型价格（不显示模型名和北京时间文案）；移出、失焦、滚动或窗口缩放时关闭。
+7. 悬停提示：自绘 tooltip，使用 `useDocumentPortal()` 渲染到 document body，样式复用宿主 tooltip token（`--dsw-alias-tooltip-bg`、`--dsw-alias-tooltip-label`），在 hover 和键盘聚焦时显示当前时段范围及当前模型价格；移出、失焦、滚动或窗口缩放时关闭。文案不显示模型名、北京时间或高峰的节假日除外说明。
 8. 价格：内置 2026-12-18 官方 API 价目（元/百万 tokens），按模型 id 映射 `deepseek-flash`（含 `deepseek-v4-flash`、`deepseek-v4-flash-vision-exp` 别名）与 `deepseek-v4-pro`；当前时段取对应 peak/offpeak 三行价格（缓存命中输入、缓存未命中输入、输出）；未知模型显示价格未内置。价格不联网刷新。
 9. 国际化：在 Client 注册 locale 字典，slot 注册带 `locale` 让宿主在语言切换后刷新；插件元数据使用 `locale/*.json`。
 

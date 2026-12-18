@@ -18,7 +18,7 @@ updated: 2026-12-18
 - 客户端热替换：临时把 slot order 从 2 改为 3 后 inspect 读到 `order: 3`，随后已改回 2。
 - 文档：`npm run docs:check` → `checked specs=6 references=2 adrs=2 links=112 errors=0 warnings=0`。
 - 尚未实机验证：浏览器中状态文字是否出现、右侧位置、颜色、悬停提示、模型切换与跨时段自动刷新；无浏览器控制。
-- 价格提示尚未实机验证：hover 时当前模型当前时段的价格、切换模型后的价格变化；tooltip 不显示模型名称和北京时间文案。
+- 价格提示尚未实机验证：hover 时当前模型当前时段的价格、切换模型后的价格变化；tooltip 不显示模型名称、北京时间文案或高峰的节假日除外文案。
 
 ## 结论
 
