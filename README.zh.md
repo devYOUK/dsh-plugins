@@ -79,9 +79,20 @@
 ### 前置
 
 - 已安装 DSH 桌面版或 `dsh` CLI，并有一个 profile；示例用 `desktop`。
-- 本仓库已克隆到本地。下文的 `<repo>` 指克隆路径，例如 `C:\Workspace\dsh-plugins`。
+- 用本地目录安装时，本仓库已克隆到本地。下文的 `<repo>` 指克隆路径，例如 `C:\Workspace\dsh-plugins`。
 
-### 从插件页安装（推荐）
+### 从发现页安装（插件索引）
+
+仓库根目录带一份 DSH 插件索引（`index.json`，format 1），不需要克隆仓库也能在插件页浏览和安装：
+
+1. 打开 **插件**；如果 **实验性插件** 下的 **自定义插件索引** 未开启，先打开开关。
+2. 进入 **发现** 标签页，点 **添加索引源**。
+3. 填入 `https://github.com/devYOUK/dsh-plugins`（Git 源，读取默认分支根目录的 `index.json`），或 raw 地址 `https://raw.githubusercontent.com/devYOUK/dsh-plugins/main/index.json`。
+4. 选择插件，点 **安装**。
+
+索引中的版本从最近一次改动 `packages/<name>` 的 Git 提交安装，不发布 npm，也不需要静态站点。维护者提交包改动后运行 `npm run index:build` 重新生成索引（见 [docs/development.md](docs/development.md)）。
+
+### 从本地目录安装
 
 1. 侧栏打开 **插件**。
 2. 点 **添加插件**，展开箭头菜单，选择 **安装第三方插件**。
@@ -105,6 +116,7 @@ dsh plugin --profile desktop add <repo>\packages\workspace-groups
 
 ### 验证
 
+- 在 **发现** 里添加本仓库索引后，能看到 5 个插件的本地化标题、描述与图标，**安装** 提供索引中的版本。
 - 插件页里 **对话内搜索**、**Git 分支速览**、**DeepSeek 闲时/高峰**、**工作区右键菜单** 与 **工作区分组** 显示为已安装、已启用。
 - `Ctrl+F` 能打开搜索条，输入关键词有高亮，配置页显示三个字段。
 - 输入框状态行出现分支 pill，点击能弹出浮层。

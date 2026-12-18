@@ -1,0 +1,163 @@
+{
+  "format": 1,
+  "title": {
+    "en": "DSH plugins",
+    "zh": "DSH 插件"
+  },
+  "description": {
+    "en": "Local plugins for the DSH Web UI.",
+    "zh": "DSH Web UI 的本地插件。"
+  },
+  "plugins": [
+    {
+      "name": "@local/dsh-chat-search",
+      "title": {
+        "en": "In-conversation Search",
+        "zh": "对话内搜索"
+      },
+      "description": {
+        "en": "Ctrl+F full-text search over the conversation body, with highlights and previous/next navigation.",
+        "zh": "Ctrl+F 在对话正文里查找关键词，高亮命中并支持上一个/下一个。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGNpcmNsZSBjeD0iMjciIGN5PSIyNyIgcj0iMTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI0N2JiZiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgPHBhdGggZD0iTTM5IDM5bDE0IDE0IiBmaWxsPSJub25lIiBzdHJva2U9IiMyNDdiYmYiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=",
+      "author": "devYOUK",
+      "homepage": "https://github.com/devYOUK/dsh-plugins#readme",
+      "repository": {
+        "url": "https://github.com/devYOUK/dsh-plugins",
+        "directory": "packages/chat-search"
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1793184931,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/devYOUK/dsh-plugins",
+            "commit": "496321a668e487a4ea9212240843de627f601178",
+            "path": "packages/chat-search"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@local/dsh-git-branch-pill",
+      "title": {
+        "en": "Git Branch Glance",
+        "zh": "Git 分支速览"
+      },
+      "description": {
+        "en": "Shows the current branch at the far left of the composer status row; click for insertions, deletions and untracked files.",
+        "zh": "在输入框下方状态栏（轮次 / 缓存命中那一行）最左侧显示当前分支，点击可查看新增、删除与未跟踪文件数。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGNpcmNsZSBjeD0iNDQiIGN5PSIxNiIgcj0iOCIgZmlsbD0iIzI0N2JiZiIvPgogIDxjaXJjbGUgY3g9IjIwIiBjeT0iNDgiIHI9IjgiIGZpbGw9IiMyNDdiYmYiLz4KICA8cGF0aCBkPSJNMjAgNDBWMjJhNiA2IDAgMCAxIDYtNmgxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjQ3YmJmIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K",
+      "author": "devYOUK",
+      "homepage": "https://github.com/devYOUK/dsh-plugins#readme",
+      "repository": {
+        "url": "https://github.com/devYOUK/dsh-plugins",
+        "directory": "packages/git-branch-pill"
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1797566054,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/devYOUK/dsh-plugins",
+            "commit": "04f7bcbda269c45617a88b1cdd8d216bb227d654",
+            "path": "packages/git-branch-pill"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@local/dsh-deepseek-peak",
+      "title": {
+        "en": "DeepSeek peak / off-peak",
+        "zh": "DeepSeek 闲时/高峰"
+      },
+      "description": {
+        "en": "Shows peak or off-peak in the composer status row for DeepSeek models; hover for the time range and the current model's API price.",
+        "zh": "使用 DeepSeek 模型时，在输入框下方状态栏显示高峰或闲时；悬停查看时段范围与当前模型的官方 API 价格。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2Ij4KICA8cmVjdCB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHJ4PSI0IiBmaWxsPSIjRjNGNkZGIi8+CiAgPGNpcmNsZSBjeD0iOCIgY3k9IjgiIHI9IjQuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNEQ2QkZFIiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDxwYXRoIGQ9Ik04IDUuM1Y4bDIgMS4yIiBmaWxsPSJub25lIiBzdHJva2U9IiM0RDZCRkUiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIxMi4yIiBjeT0iMy44IiByPSIxLjUiIGZpbGw9IiNFNTQ4NEQiLz4KPC9zdmc+Cg==",
+      "author": "devYOUK",
+      "homepage": "https://github.com/devYOUK/dsh-plugins#readme",
+      "repository": {
+        "url": "https://github.com/devYOUK/dsh-plugins",
+        "directory": "packages/deepseek-peak"
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1797565971,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/devYOUK/dsh-plugins",
+            "commit": "5246363bf5a25d5d5cfc4180561d6ba52e88528d",
+            "path": "packages/deepseek-peak"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@local/dsh-workspace-menu",
+      "title": {
+        "en": "Workspace Context Menu",
+        "zh": "工作区右键菜单"
+      },
+      "description": {
+        "en": "Right-click a workspace row to open it in the file explorer or rename it.",
+        "zh": "在工作区列表上右键，用文件资源管理器打开或重命名。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2Ij4KICA8cmVjdCB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHJ4PSI0IiBmaWxsPSIjRUVGMkZGIi8+CiAgPHBhdGggZD0iTTQuMSAzLjUgNy4zIDEybDEtMy4xIDMuMS0xLTcuMy00LjRaIiBmaWxsPSJub25lIiBzdHJva2U9IiM0RDZCRkUiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTkuOSAxMS4yaDMuMk0xMS41IDkuNnYzLjIiIHN0cm9rZT0iIzRENkJGRSIgc3Ryb2tlLXdpZHRoPSIxLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K",
+      "author": "devYOUK",
+      "homepage": "https://github.com/devYOUK/dsh-plugins#readme",
+      "repository": {
+        "url": "https://github.com/devYOUK/dsh-plugins",
+        "directory": "packages/workspace-menu"
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1797388905,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/devYOUK/dsh-plugins",
+            "commit": "4aee0c5ac8999810310c53716f222230bd174657",
+            "path": "packages/workspace-menu"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@local/dsh-workspace-groups",
+      "title": {
+        "en": "Workspace groups",
+        "zh": "工作区分组"
+      },
+      "description": {
+        "en": "Organize sidebar projects (workspaces) into custom groups stored on the Host.",
+        "zh": "把侧栏里的项目（工作区）按自定义分组整理；分组与成员关系保存在 Host。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2Ij4KICA8cmVjdCB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHJ4PSI0IiBmaWxsPSIjRUVGMkZGIi8+CiAgPHBhdGggZD0iTTIuNyA1LjFoNGwxLjEgMS4yaDUuNXY2LjNIMi43VjUuMVoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRENkJGRSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNNSA5aDUuOE01IDExaDMuNiIgc3Ryb2tlPSIjNEQ2QkZFIiBzdHJva2Utd2lkdGg9IjEuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=",
+      "author": "devYOUK",
+      "homepage": "https://github.com/devYOUK/dsh-plugins#readme",
+      "repository": {
+        "url": "https://github.com/devYOUK/dsh-plugins",
+        "directory": "packages/workspace-groups"
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1797327319,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/devYOUK/dsh-plugins",
+            "commit": "5cb9c847e1d9a603db55b5f643cec1790909e332",
+            "path": "packages/workspace-groups"
+          }
+        }
+      ]
+    }
+  ]
+}

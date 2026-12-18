@@ -123,10 +123,29 @@ start ungrouped.
 
 - The DSH desktop app, or the `dsh` CLI, with a profile. The examples use the
   profile `desktop`.
-- This repository cloned locally. Below, `<repo>` stands for the clone path,
-  for example `C:\Workspace\dsh-plugins`.
+- For local-directory installation, this repository cloned locally. Below,
+  `<repo>` stands for the clone path, for example `C:\Workspace\dsh-plugins`.
 
-### From the Plugins page (recommended)
+### From the Discover page (plugin index)
+
+The repository root contains a DSH plugin index (`index.json`, format 1), so the
+plugins can be browsed and installed from the Plugins page without a local
+checkout:
+
+1. Open **Plugins** and switch on **Custom plugin indexes** under
+   **Experimental plugins** if it is off.
+2. Open the **Discover** tab and choose **Add index source**.
+3. Enter `https://github.com/devYOUK/dsh-plugins` (a Git source that reads
+   `index.json` from the default branch), or the raw URL
+   `https://raw.githubusercontent.com/devYOUK/dsh-plugins/main/index.json`.
+4. Choose a plugin and press **Install**.
+
+Each listed version installs from the Git commit that last changed its
+`packages/<name>` directory; nothing is published to npm and no static site is
+needed. Maintainers regenerate the index with `npm run index:build` after
+committing package changes (see [docs/development.md](docs/development.md)).
+
+### From a local checkout
 
 1. Open **插件** in the sidebar.
 2. Click **添加插件**, open the arrow menu, choose **安装第三方插件**.
@@ -156,6 +175,8 @@ are switched on in the Plugins page.
 
 ### Verify
 
+- In **Discover**, the repository index lists all five plugins with localized
+  titles, descriptions and icons, and **Install** offers the listed version.
 - The Plugins page lists **对话内搜索**, **Git 分支速览**, **DeepSeek 闲时/高峰**,
   **工作区右键菜单** and **工作区分组** as installed and enabled.
 - `Ctrl+F` opens the search bar, typing highlights matches, and the 配置 page

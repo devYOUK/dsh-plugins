@@ -2,8 +2,14 @@
   "name": "dsh-plugins",
   "private": true,
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/devYOUK/dsh-plugins"
+  },
   "scripts": {
-    "check": "node scripts/check.mjs",
+    "check": "node scripts/check.mjs && node scripts/plugin-index.mjs check",
+    "index:build": "node scripts/plugin-index.mjs build",
+    "index:check": "node scripts/plugin-index.mjs check",
     "test:deepseek-peak": "node scripts/deepseek-peak.mjs",
     "test:workspace-groups": "node scripts/workspace-groups-state.mjs && node scripts/workspace-groups-client.mjs",
     "docs:check": "python .agents/skills/spec-to-delivery/scripts/check_docs.py --root . --check-links",

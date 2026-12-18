@@ -12,6 +12,9 @@ source:
   - "app.asar/dsh/node_modules/@deepseek-ai/dsh-client-ui-model-selection/src/client/directory.ts"
   - "app.asar/dsh/node_modules/@deepseek-ai/dsh-client-ui-conversation/src/client/skeleton/InputBar.module.css"
   - "app.asar/dsh/node_modules/@deepseek-ai/dsh-client-ui-conversation/src/client/skeleton/ContextMeter.tsx"
+  - "app.asar/dsh/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js"
+  - "app.asar/dsh/node_modules/@deepseek-ai/dsh-plugin-market/lib/index.js"
+  - "app.asar/dsh/node_modules/@deepseek-ai/dsh/docs/user/guide/plugin-market.zh.md"
   - "DSH 内置升级指南：Migrate native desktop file actions（session → desktopFiles）"
   - "DeepSeek API 文档：模型 & 价格（2026-12-18 核对）"
   - "cordis_inspect_query：Slots / Service / Config"
@@ -71,6 +74,13 @@ source:
 
 - `localStorage['dsh.workspace.view.v5']`：宿主侧栏视图状态 JSON，`groupBy` 为 `workspace` / `workspace-tree` / `flat`。写入由宿主完成，分组插件只读，用来把自定义分组限制在 `workspace` 视图。
 - 项目行本身可拖拽（宿主用于项目排序）；分组插件在 `workspace` 视图接管项目行拖拽并保留排序调用 `workspaces.insertBefore`。
+
+## 插件索引（Discover）
+
+- 索引格式为 JSON format 1，由 `@deepseek-ai/dsh-plugin-market-index` 的 `parseMarketIndex` 校验；Discover 的索引源支持直接返回 JSON 的 http(s) 地址，或 Git 仓库（默认读取默认分支根目录 `index.json`，可用 `?path=&ref=` 指定）。
+- Git 索引的图标必须使用 HTTPS 绝对 URL 或 base64 `data:` URL（解码后不超过 32 KiB）；索引源的图标可相对索引 URL。
+- 版本来源只支持 npm，或 https Git 仓库 + 小写 40 位 commit + 可选 `path`；安装 spec 由 `marketInstallTarget` 生成：npm 为 `name@version`，Git 为 `git+<url>.git#<commit>&path:/<path>`。
+- 本仓库根目录 `index.json` 是 Git 源索引，添加索引源为 `https://github.com/devYOUK/dsh-plugins`，或 raw 地址 `https://raw.githubusercontent.com/devYOUK/dsh-plugins/main/index.json`。
 
 ## 主题 token
 
