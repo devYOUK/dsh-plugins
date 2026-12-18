@@ -14,4 +14,5 @@ updated: 2026-12-18
 - [x] 更新根 README、开发文档、参考文档与 spec 索引
 - [x] 安装 bundle，确认 Host 行和 Client slot active
 - [x] hover 显示当前模型当前时段的官方 API 价格（flash / v4-pro，未知模型提示未内置）
+- [x] 精简 tooltip：不显示模型名称和北京时间文案
 - [ ] G5：用户实机验收并回写 `05-acceptance.md`、Gate log 与 README

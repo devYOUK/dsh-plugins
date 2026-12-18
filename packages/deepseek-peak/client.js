@@ -10,27 +10,21 @@ window.__ModuleLoader__.load({
     const zh = {
       peak: '高峰',
       offpeak: '平峰',
-      peakRange: '高峰时段\n工作日 09:00–12:00、14:00–18:00\n北京时间，不含中国法定节假日',
-      offpeakRange: '平峰时段\n工作日 00:00–09:00、12:00–14:00、18:00–24:00\n周末及中国法定节假日全天\n北京时间',
-      priceHeader: '官方 API 价目（元 / 百万 tokens）',
-      priceModel: '当前模型：{model}',
-      priceCacheHit: '输入（缓存命中）¥{value}',
-      priceCacheMiss: '输入（缓存未命中）¥{value}',
-      priceOutput: '输出 ¥{value}',
-      priceUnavailable: '当前模型价格未内置',
+      peakRange: '高峰 · 工作日 09:00–12:00 / 14:00–18:00（节假日除外）',
+      offpeakRange: '平峰 · 工作日 00:00–09:00 / 12:00–14:00 / 18:00–24:00；周末/节假日全天',
+      priceSummary: '输入·命中 ¥{hit} · 输入·未命中 ¥{miss} · 输出 ¥{output}',
+      priceUnit: '元/百万 tokens',
+      priceUnavailable: '价格未内置',
     };
 
     const en = {
       peak: 'Peak',
       offpeak: 'Off-peak',
-      peakRange: 'Peak hours\nWeekdays 09:00–12:00, 14:00–18:00\nBeijing time, excluding Chinese public holidays',
-      offpeakRange: 'Off-peak hours\nWeekdays 00:00–09:00, 12:00–14:00, 18:00–24:00\nAll day on weekends and Chinese public holidays\nBeijing time',
-      priceHeader: 'Official API price (CNY per 1M tokens)',
-      priceModel: 'Current model: {model}',
-      priceCacheHit: 'Input (cache hit) ¥{value}',
-      priceCacheMiss: 'Input (cache miss) ¥{value}',
-      priceOutput: 'Output ¥{value}',
-      priceUnavailable: 'Price not bundled for this model',
+      peakRange: 'Peak · Weekdays 09:00–12:00 / 14:00–18:00 (holidays excluded)',
+      offpeakRange: 'Off-peak · Weekdays 00:00–09:00 / 12:00–14:00 / 18:00–24:00; weekends/holidays all day',
+      priceSummary: 'Input·hit ¥{hit} · Input·miss ¥{miss} · Output ¥{output}',
+      priceUnit: 'CNY per 1M tokens',
+      priceUnavailable: 'Price not bundled',
     };
 
     // Official Chinese statutory holiday dates (State Council notices, 2025-11 and 2026-11).
@@ -232,16 +226,10 @@ window.__ModuleLoader__.load({
       const label = phase === null ? '' : t(phase === 'peak' ? 'peak' : 'offpeak');
       const range = phase === null ? '' : t(phase === 'peak' ? 'peakRange' : 'offpeakRange');
       const price = phase === null ? null : priceFor(model, phase);
-      const priceLines = phase === null ? [] : price === null
-        ? [t('priceUnavailable')]
-        : [
-            t('priceHeader'),
-            t('priceModel', { model: String(model?.model ?? '') }),
-            t('priceCacheHit', { value: price.cacheHit }),
-            t('priceCacheMiss', { value: price.cacheMiss }),
-            t('priceOutput', { value: price.output }),
-          ];
-      const tooltipText = range === '' ? '' : `${range}\n${priceLines.join('\n')}`;
+      const priceText = phase === null ? '' : price === null
+        ? t('priceUnavailable')
+        : `${t('priceSummary', { hit: price.cacheHit, miss: price.cacheMiss, output: price.output })}\n${t('priceUnit')}`;
+      const tooltipText = range === '' ? '' : `${range}\n${priceText}`;
 
       useLayoutEffect(() => {
         if (tip === null || phase === null || bubbleRef.current === null) return;
