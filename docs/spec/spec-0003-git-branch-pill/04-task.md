@@ -1,6 +1,6 @@
 ---
 id: spec-0003
-updated: 2026-11-13
+updated: 2026-12-18
 ---
 
 # 任务
@@ -17,3 +17,4 @@ updated: 2026-11-13
 - [x] Remote 不可用时读 `.git/HEAD` 的降级路径
 - [x] 错误码与悬停提示（`session-required` / `cwd-unavailable` / `not-a-git-repo` / `git-error`）
 - [x] 失败场景在状态行用红字显示错误码，图标保持主题色
+- [x] 2026-12-18：面板通过 `useDocumentPortal()` 渲染到 document body；滚动/缩放关闭

@@ -53,5 +53,5 @@ Remote 失败时客户端回退读 `.git/HEAD`（处理 `gitdir:` 指向的 work
 ## 刷新与交互
 
 - 挂载时、每 8 秒、以及打开面板时各取一次数据。
-- 面板用按钮的 `getBoundingClientRect()` 定位，`position: fixed`，不参与输入框布局。
-- 外部 `pointerdown` 或 `Escape` 关闭；卸载时清理定时器与监听。
+- 面板用按钮的 `getBoundingClientRect()` 定位，`position: fixed`，不参与输入框布局；通过 slot 标准 prop 的 `useDocumentPortal()` 渲染到 document body，避免 composer 内的 fixed 包含块导致弹窗错位。
+- 外部 `pointerdown`、`Escape`、滚动或窗口缩放关闭；`panelRef` 挂在 portal 内的实际面板根元素上，点击面板不会被误判为外部点击；卸载时清理定时器与监听。

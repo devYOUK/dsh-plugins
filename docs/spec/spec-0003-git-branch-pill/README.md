@@ -8,7 +8,7 @@ status: released
 release: 0.1.0
 owner: "@sutpc"
 created: 2026-10-28
-updated: 2026-11-13
+updated: 2026-12-18
 ---
 
 # spec-0003 · Git 分支速览

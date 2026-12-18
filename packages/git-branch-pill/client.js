@@ -153,7 +153,7 @@ window.__ModuleLoader__.load({
         h('dd', { style: ddStyle(color) }, value));
     }
 
-    function Panel({ data, error, rect }) {
+    function Panel({ data, error, rect, panelRef }) {
       const style = {
         ...panelStyle,
         left: Math.round(rect.left),
@@ -170,14 +170,15 @@ window.__ModuleLoader__.load({
       if (error !== null) {
         pairs.push(h(Pair, { key: 'diag', label: '错误', value: error, color: 'var(--dsw-alias-state-error-primary)' }));
       }
-      return h('div', { style, role: 'dialog' },
+      return h('div', { ref: panelRef, style, role: 'dialog' },
         h('div', { style: titleStyle },
           h('span', { style: titleLabelStyle }, h(BranchIcon, { size: 14 }), h('span', null, 'Git 变更'))),
         h('div', { style: ruleStyle }),
         h('dl', { style: detailsStyle }, ...pairs));
     }
 
-    function BranchPill({ ctx, sessionId }) {
+    function BranchPill({ ctx, sessionId, useDocumentPortal }) {
+      const Portal = useDocumentPortal();
       const [data, setData] = useState(null);
       const [error, setError] = useState(null);
       const [open, setOpen] = useState(false);
@@ -223,11 +224,16 @@ window.__ModuleLoader__.load({
           if (!inside) setOpen(false);
         };
         const onKeyDown = (event) => { if (event.key === 'Escape') setOpen(false); };
+        const onScrollOrResize = () => setOpen(false);
         document.addEventListener('pointerdown', onPointerDown, true);
         document.addEventListener('keydown', onKeyDown, true);
+        window.addEventListener('scroll', onScrollOrResize, true);
+        window.addEventListener('resize', onScrollOrResize);
         return () => {
           document.removeEventListener('pointerdown', onPointerDown, true);
           document.removeEventListener('keydown', onKeyDown, true);
+          window.removeEventListener('scroll', onScrollOrResize, true);
+          window.removeEventListener('resize', onScrollOrResize);
         };
       }, [open]);
 
@@ -259,7 +265,7 @@ window.__ModuleLoader__.load({
         },
         h(BranchIcon, null),
         h('span', { style: labelStyleUsed }, label)),
-        open && rect !== null ? h('div', { ref: panelRef, style: { display: 'contents' } }, h(Panel, { data, error, rect })) : null);
+        open && rect !== null ? h(Portal, null, h(Panel, { data, error, rect, panelRef })) : null);
     }
 
     return {
@@ -269,7 +275,11 @@ window.__ModuleLoader__.load({
           name: 'conversation.composer.dock',
           id: 'git-branch-pill',
           order: -1,
-        }, (props) => h(BranchPill, { ctx, sessionId: props.sessionId })));
+        }, (props) => h(BranchPill, {
+          ctx,
+          sessionId: props.sessionId,
+          useDocumentPortal: props.useDocumentPortal,
+        })));
       },
     };
   },
