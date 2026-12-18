@@ -10,7 +10,7 @@
 |---|---|---|
 | 对话内搜索 / In-conversation Search | `@local/dsh-chat-search` | `Ctrl+F` 在会话正文里搜索：高亮、历史、毛玻璃搜索条，可选折叠过程搜索 |
 | Git 分支速览 / Git Branch Glance | `@local/dsh-git-branch-pill` | 输入框状态行里的分支与改动统计 pill |
-| DeepSeek 平峰/高峰 / DeepSeek Peak Status | `@local/dsh-deepseek-peak` | 使用 DeepSeek 模型时在输入框状态行显示平峰或高峰，悬停查看时段范围 |
+| DeepSeek 平峰/高峰 / DeepSeek Peak Status | `@local/dsh-deepseek-peak` | 使用 DeepSeek 模型时在输入框状态行显示平峰/高峰与当前 API 价格 |
 | 工作区右键菜单 / Workspace Context Menu | `@local/dsh-workspace-menu` | 右键工作区行：用文件资源管理器打开、收藏、移动到分组、重命名 |
 | 工作区分组 / Workspace Groups | `@local/dsh-workspace-groups` | 侧栏工作区的自定义分组：菜单与拖拽改组、组排序、折叠、搜索态分组 |
 
@@ -45,9 +45,10 @@
 使用 DeepSeek 系模型时，在输入框下方状态行（轮次 / 用量 / 上下文那一行）显示 **高峰** 或 **平峰**；其他模型下隐藏。
 
 - 高峰按 DeepSeek 官方北京时间口径：周一至周五（不含中国法定节假日）09:00–12:00、14:00–18:00；其余时间（含周末及中国法定节假日全天）为平峰。
-- 高峰用红字、平峰用蓝字；悬停或键盘聚焦时显示当前时段的时间范围。
+- 高峰用红字、平峰用蓝字；悬停或键盘聚焦时显示当前时段的时间范围，以及当前模型在该时段的官方 API 价格（输入缓存命中 / 输入缓存未命中 / 输出，元/百万 tokens）。
 - 显示在宿主上下文占用率指标的右侧。
 - 内置 2026–2027 年中国法定节假日；之后的年份按工作日/周末判断。
+- 价格内置 2026-12-18 官方价目：`deepseek-flash` 与 `deepseek-v4-pro`；未知模型显示价格未内置；价格不联网刷新。
 - 没有配置项，也不保存数据。
 
 ## 工作区右键菜单（workspace-menu）

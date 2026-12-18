@@ -66,6 +66,34 @@ assert.equal(helpers.isDeepSeekSelection({ provider: 'xiaomi', model: 'mimo-v2.6
 assert.equal(helpers.isDeepSeekSelection(null), false);
 assert.equal(helpers.isDeepSeekSelection(undefined), false);
 
+assert.deepEqual(helpers.priceFor({ model: 'deepseek-flash' }, 'peak'), {
+  cacheHit: '0.04',
+  cacheMiss: '2',
+  output: '8',
+});
+assert.deepEqual(helpers.priceFor({ model: 'deepseek-flash' }, 'offpeak'), {
+  cacheHit: '0.02',
+  cacheMiss: '1',
+  output: '4',
+});
+assert.deepEqual(helpers.priceFor({ model: 'deepseek-v4-pro' }, 'peak'), {
+  cacheHit: '0.30',
+  cacheMiss: '9.0',
+  output: '27.0',
+});
+assert.deepEqual(helpers.priceFor({ model: 'deepseek-v4-pro' }, 'offpeak'), {
+  cacheHit: '0.15',
+  cacheMiss: '4.5',
+  output: '13.5',
+});
+assert.deepEqual(helpers.priceFor({ model: 'deepseek-v4-flash' }, 'peak'), {
+  cacheHit: '0.04',
+  cacheMiss: '2',
+  output: '8',
+});
+assert.equal(helpers.priceFor({ model: 'deepseek-unknown' }, 'peak'), null);
+assert.equal(helpers.priceFor(null, 'peak'), null);
+
 let dictionaries = null;
 let injectedSlot = null;
 const registrations = [];
@@ -105,6 +133,6 @@ assert.equal(dictionaries.namespace, 'deepseek.peak');
 assert.equal(dictionaries.value.zh.peak, '高峰');
 assert.equal(dictionaries.value.zh.offpeak, '平峰');
 
-console.log('ok   deepseek peak phases, holidays and DeepSeek model detection');
+console.log('ok   deepseek peak phases, holidays, prices and DeepSeek model detection');
 console.log('ok   client module registers conversation.composer.dock#deepseek-peak');
 console.log('\ndeepseek-peak test passed');

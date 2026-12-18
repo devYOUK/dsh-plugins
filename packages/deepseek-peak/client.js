@@ -12,6 +12,12 @@ window.__ModuleLoader__.load({
       offpeak: '平峰',
       peakRange: '高峰时段\n工作日 09:00–12:00、14:00–18:00\n北京时间，不含中国法定节假日',
       offpeakRange: '平峰时段\n工作日 00:00–09:00、12:00–14:00、18:00–24:00\n周末及中国法定节假日全天\n北京时间',
+      priceHeader: '官方 API 价目（元 / 百万 tokens）',
+      priceModel: '当前模型：{model}',
+      priceCacheHit: '输入（缓存命中）¥{value}',
+      priceCacheMiss: '输入（缓存未命中）¥{value}',
+      priceOutput: '输出 ¥{value}',
+      priceUnavailable: '当前模型价格未内置',
     };
 
     const en = {
@@ -19,6 +25,12 @@ window.__ModuleLoader__.load({
       offpeak: 'Off-peak',
       peakRange: 'Peak hours\nWeekdays 09:00–12:00, 14:00–18:00\nBeijing time, excluding Chinese public holidays',
       offpeakRange: 'Off-peak hours\nWeekdays 00:00–09:00, 12:00–14:00, 18:00–24:00\nAll day on weekends and Chinese public holidays\nBeijing time',
+      priceHeader: 'Official API price (CNY per 1M tokens)',
+      priceModel: 'Current model: {model}',
+      priceCacheHit: 'Input (cache hit) ¥{value}',
+      priceCacheMiss: 'Input (cache miss) ¥{value}',
+      priceOutput: 'Output ¥{value}',
+      priceUnavailable: 'Price not bundled for this model',
     };
 
     // Official Chinese statutory holiday dates (State Council notices, 2025-11 and 2026-11).
@@ -81,6 +93,33 @@ window.__ModuleLoader__.load({
       if (selection === null || typeof selection !== 'object') return false;
       return /deepseek/i.test(String(selection.provider ?? ''))
         || /deepseek/i.test(String(selection.model ?? ''));
+    }
+
+    // DeepSeek official API price list (2026-12-18), CNY per 1M tokens. Values
+    // are strings to preserve the published precision.
+    const MODEL_PRICES = {
+      'deepseek-flash': {
+        peak: { cacheHit: '0.04', cacheMiss: '2', output: '8' },
+        offpeak: { cacheHit: '0.02', cacheMiss: '1', output: '4' },
+      },
+      'deepseek-v4-pro': {
+        peak: { cacheHit: '0.30', cacheMiss: '9.0', output: '27.0' },
+        offpeak: { cacheHit: '0.15', cacheMiss: '4.5', output: '13.5' },
+      },
+    };
+    const MODEL_ALIASES = {
+      'deepseek-v4-flash': 'deepseek-flash',
+      'deepseek-v4-flash-vision-exp': 'deepseek-flash',
+    };
+
+    function priceFor(selection, phase) {
+      if (selection === null || typeof selection !== 'object') return null;
+      if (phase !== 'peak' && phase !== 'offpeak') return null;
+      const modelId = String(selection.model ?? '').toLowerCase();
+      const canonical = MODEL_ALIASES[modelId] ?? modelId;
+      const table = MODEL_PRICES[canonical];
+      if (table === undefined) return null;
+      return { ...table[phase] };
     }
 
     const pillStyle = {
@@ -192,6 +231,17 @@ window.__ModuleLoader__.load({
       const phase = deepSeek ? peakPhaseAt(now) : null;
       const label = phase === null ? '' : t(phase === 'peak' ? 'peak' : 'offpeak');
       const range = phase === null ? '' : t(phase === 'peak' ? 'peakRange' : 'offpeakRange');
+      const price = phase === null ? null : priceFor(model, phase);
+      const priceLines = phase === null ? [] : price === null
+        ? [t('priceUnavailable')]
+        : [
+            t('priceHeader'),
+            t('priceModel', { model: String(model?.model ?? '') }),
+            t('priceCacheHit', { value: price.cacheHit }),
+            t('priceCacheMiss', { value: price.cacheMiss }),
+            t('priceOutput', { value: price.output }),
+          ];
+      const tooltipText = range === '' ? '' : `${range}\n${priceLines.join('\n')}`;
 
       useLayoutEffect(() => {
         if (tip === null || phase === null || bubbleRef.current === null) return;
@@ -205,7 +255,7 @@ window.__ModuleLoader__.load({
         bubble.style.left = `${left}px`;
         bubble.style.top = `${top}px`;
         bubble.style.visibility = 'visible';
-      }, [tip, range, phase]);
+      }, [tip, tooltipText, phase]);
 
       if (!deepSeek || phase === null) return null;
 
@@ -224,7 +274,7 @@ window.__ModuleLoader__.load({
               : 'var(--dsw-alias-state-business-primary)',
           },
           role: 'status',
-          'aria-label': `${label}：${range}`,
+          'aria-label': `${label}：${tooltipText}`,
           'data-deepseek-peak': phase,
           onMouseEnter: openTooltip,
           onMouseLeave: closeTooltip,
@@ -233,7 +283,7 @@ window.__ModuleLoader__.load({
           tabIndex: 0,
         }, label),
         tip === null ? null : h(Portal, null,
-          h('span', { ref: bubbleRef, role: 'tooltip', style: tooltipStyle }, range)));
+          h('span', { ref: bubbleRef, role: 'tooltip', style: tooltipStyle }, tooltipText)));
     }
 
     function apply(ctx) {
@@ -258,6 +308,7 @@ window.__ModuleLoader__.load({
       __test: {
         peakPhaseAt,
         isDeepSeekSelection,
+        priceFor,
         isChineseHoliday: (dateKey) => CHINESE_HOLIDAYS.has(dateKey),
         beijingParts,
         holidayRanges: HOLIDAY_RANGES,

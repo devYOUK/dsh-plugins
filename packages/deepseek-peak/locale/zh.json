@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "DeepSeek 平峰/高峰",
-    "description": "使用 DeepSeek 模型时，在输入框下方状态栏显示当前平峰或高峰；悬停查看北京时间范围。"
+    "description": "使用 DeepSeek 模型时，在输入框下方状态栏显示当前平峰或高峰；悬停查看北京时间范围与当前模型的官方 API 价格。"
   }
 }

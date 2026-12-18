@@ -21,6 +21,8 @@
 - 内置 2026–2027 年中国法定节假日日期区间（2026 国办发明电〔2025〕7 号、2027 国办发明电〔2026〕10 号）。调休补班周末仍按周末算平峰；2028 年及以后目前只按周末/工作日判定，需要时补数据。
 - 组件每 30 秒刷新当前时间；跨边界后文字、颜色与提示自动更新。
 - 悬停/键盘聚焦显示当前时段范围；tooltip 通过 `useDocumentPortal()` 渲染到 document body，使用宿主 tooltip token，pointer-events 为 none；移出、失焦、滚动、缩放时关闭。
+- 悬停/键盘聚焦同时显示当前模型在当前时段的价格：官方 API 价目（元/百万 tokens）的输入（缓存命中）、输入（缓存未命中）、输出三行。
+- 价格表内置 2026-12-18 官方数据：`deepseek-flash`（含 `deepseek-v4-flash`、`deepseek-v4-flash-vision-exp` 别名）与 `deepseek-v4-pro`；模型 id 不匹配时显示「当前模型价格未内置」。价格数据不联网更新。
 
 ## 样式
 
@@ -32,4 +34,5 @@
 - 依赖宿主 `conversation.composer.dock` 中 slot 内容先于 `ContextMeter`、且 `ContextMeter` 没有自定义 `order` 的布局事实；宿主改版可能让右侧定位失效（状态项仍会出现在 dock 中）。
 - 依赖 `modelDirectories` Client 服务及 `directoryFor(sessionId).store` 内部形状；服务缺失时插件不会激活。
 - 第三方 provider 上同名的 DeepSeek 模型也会命中；按名称匹配是已知取舍。
+- 价格是离线内置的官方 API 参考价，不按当前 provider 的渠道价校验；第三方渠道或官方价格调整后可能不一致，需要更新插件数据。
 - 2028 年及以后法定节假日未内置，官方节假日日期仍需每年更新。

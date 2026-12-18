@@ -12,7 +12,7 @@ in the app; the source also doubles as a reference for writing your own.
 |---|---|---|
 | 对话内搜索 / In-conversation Search | `@local/dsh-chat-search` | `Ctrl+F` search over the transcript: highlights, history, glass-styled bar, optional folded-process search |
 | Git 分支速览 / Git Branch Glance | `@local/dsh-git-branch-pill` | Branch and diff-stat pill in the composer status row |
-| DeepSeek 平峰/高峰 / DeepSeek Peak Status | `@local/dsh-deepseek-peak` | Shows peak or off-peak in the composer status row for DeepSeek models; hover for the time range |
+| DeepSeek 平峰/高峰 / DeepSeek Peak Status | `@local/dsh-deepseek-peak` | Shows peak/off-peak and the current API price in the composer status row for DeepSeek models |
 | 工作区右键菜单 / Workspace Context Menu | `@local/dsh-workspace-menu` | Right-click a workspace row: open it in Explorer, favorite it, move it to a group, or rename it |
 | 工作区分组 / Workspace Groups | `@local/dsh-workspace-groups` | Custom groups for sidebar workspaces: menu and drag assignment, group order, collapse, grouped search |
 
@@ -62,10 +62,14 @@ other models.
   Chinese statutory holidays) 09:00–12:00 and 14:00–18:00. All other times,
   including weekends and Chinese public holidays, are off-peak.
 - Peak text is red and off-peak text is blue. Hover or focus the indicator to
-  see the current period's time range.
+  see the current period's time range and the selected model's official API
+  price (input cache hit / cache miss / output, CNY per million tokens).
 - Positioned immediately to the right of the host's context-usage indicator.
 - 2026–2027 Chinese statutory holiday dates are built in; later years fall back
   to weekday/weekend detection.
+- Price data is embedded from the 2026-12-18 official API price list for
+  `deepseek-flash` and `deepseek-v4-pro`; unknown models show a "price not
+  bundled" note. No network refresh.
 - No configuration or stored data.
 
 ## Workspace Context Menu (workspace-menu)
