@@ -12,13 +12,14 @@ in the app; the source also doubles as a reference for writing your own.
 |---|---|---|
 | 对话内搜索 / In-conversation Search | `@local/dsh-chat-search` | `Ctrl+F` search over the transcript: highlights, history, glass-styled bar, optional folded-process search |
 | Git 分支速览 / Git Branch Glance | `@local/dsh-git-branch-pill` | Branch and diff-stat pill in the composer status row |
+| DeepSeek 平峰/高峰 / DeepSeek Peak Status | `@local/dsh-deepseek-peak` | Shows peak or off-peak in the composer status row for DeepSeek models; hover for the time range |
 | 工作区右键菜单 / Workspace Context Menu | `@local/dsh-workspace-menu` | Right-click a workspace row: open it in Explorer, favorite it, move it to a group, or rename it |
 | 工作区分组 / Workspace Groups | `@local/dsh-workspace-groups` | Custom groups for sidebar workspaces: menu and drag assignment, group order, collapse, grouped search |
 
-All four target the current DSH Web client. They rely on host slots and
+All five target the current DSH Web client. They rely on host slots and
 services (`conversation.composer.dock`, `plugins.row.config`, `shell.overlay`,
-`ctx.configForms`, `storageDomain`), so a major DSH upgrade may need small
-adjustments.
+`ctx.configForms`, `storageDomain`, `modelDirectories`), so a major DSH upgrade
+may need small adjustments.
 
 ## In-conversation Search (chat-search)
 
@@ -50,6 +51,22 @@ status row, showing the current branch.
 - Detached HEAD shows the short SHA; a non-repository workspace shows the
   error code (`not-a-git-repo`) in red, with the full reason on hover.
 - Refreshes every 8 seconds and when the popover opens. No configuration.
+
+## DeepSeek Peak / Off-peak (deepseek-peak)
+
+Shows **高峰** or **平峰** in the composer status row (the 轮次 / usage /
+context row) while the selected model is a DeepSeek model; it is hidden for
+other models.
+
+- Peak uses DeepSeek's official Beijing-time schedule: Monday–Friday (excluding
+  Chinese statutory holidays) 09:00–12:00 and 14:00–18:00. All other times,
+  including weekends and Chinese public holidays, are off-peak.
+- Peak text is red and off-peak text is blue. Hover or focus the indicator to
+  see the current period's time range.
+- Positioned immediately to the right of the host's context-usage indicator.
+- 2026–2027 Chinese statutory holiday dates are built in; later years fall back
+  to weekday/weekend detection.
+- No configuration or stored data.
 
 ## Workspace Context Menu (workspace-menu)
 
@@ -113,9 +130,9 @@ start ungrouped.
    `<repo>\packages\chat-search`, press **安装**.
 4. When the install finishes, click **立即启用**.
 5. Repeat for `<repo>\packages\git-branch-pill`,
-   `<repo>\packages\workspace-menu`, and
-   `<repo>\packages\workspace-groups` if you want the branch pill, the workspace
-   context menu, and workspace groups.
+   `<repo>\packages\deepseek-peak`, `<repo>\packages\workspace-menu`, and
+   `<repo>\packages\workspace-groups` if you want the branch pill, the peak
+   indicator, the workspace context menu, and workspace groups.
 
 The page installs, selects the bundle and recomposes the profile for you.
 
@@ -124,6 +141,7 @@ The page installs, selects the bundle and recomposes the profile for you.
 ```powershell
 dsh plugin --profile desktop add <repo>\packages\chat-search
 dsh plugin --profile desktop add <repo>\packages\git-branch-pill
+dsh plugin --profile desktop add <repo>\packages\deepseek-peak
 dsh plugin --profile desktop add <repo>\packages\workspace-menu
 dsh plugin --profile desktop add <repo>\packages\workspace-groups
 ```
@@ -134,11 +152,13 @@ are switched on in the Plugins page.
 
 ### Verify
 
-- The Plugins page lists **对话内搜索**, **Git 分支速览**, **工作区右键菜单**
-  and **工作区分组** as installed and enabled.
+- The Plugins page lists **对话内搜索**, **Git 分支速览**, **DeepSeek 平峰/高峰**,
+  **工作区右键菜单** and **工作区分组** as installed and enabled.
 - `Ctrl+F` opens the search bar, typing highlights matches, and the 配置 page
   shows three fields.
 - The composer status row shows the branch pill; clicking it opens the popover.
+- With a DeepSeek model selected, the status row shows **高峰** or **平峰** to
+  the right of the context indicator; hover shows the time range.
 - Right-clicking a workspace row opens the workspace menu, including
   **Move to group** when the grouping plugin is enabled.
 - Group headers appear in the sidebar; an **Ungrouped** header appears while
@@ -151,6 +171,7 @@ From the Plugins page: open the bundle and choose **卸载**. Or from the CLI:
 ```powershell
 dsh plugin --profile desktop remove @local/dsh-chat-search
 dsh plugin --profile desktop remove @local/dsh-git-branch-pill
+dsh plugin --profile desktop remove @local/dsh-deepseek-peak
 dsh plugin --profile desktop remove @local/dsh-workspace-menu
 dsh plugin --profile desktop remove @local/dsh-workspace-groups
 ```

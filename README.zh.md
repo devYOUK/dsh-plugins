@@ -10,10 +10,11 @@
 |---|---|---|
 | 对话内搜索 / In-conversation Search | `@local/dsh-chat-search` | `Ctrl+F` 在会话正文里搜索：高亮、历史、毛玻璃搜索条，可选折叠过程搜索 |
 | Git 分支速览 / Git Branch Glance | `@local/dsh-git-branch-pill` | 输入框状态行里的分支与改动统计 pill |
+| DeepSeek 平峰/高峰 / DeepSeek Peak Status | `@local/dsh-deepseek-peak` | 使用 DeepSeek 模型时在输入框状态行显示平峰或高峰，悬停查看时段范围 |
 | 工作区右键菜单 / Workspace Context Menu | `@local/dsh-workspace-menu` | 右键工作区行：用文件资源管理器打开、收藏、移动到分组、重命名 |
 | 工作区分组 / Workspace Groups | `@local/dsh-workspace-groups` | 侧栏工作区的自定义分组：菜单与拖拽改组、组排序、折叠、搜索态分组 |
 
-四个插件都面向当前 DSH Web 客户端，依赖宿主提供的 slot 与服务（`conversation.composer.dock`、`plugins.row.config`、`shell.overlay`、`ctx.configForms`、`storageDomain`），DSH 大版本升级后可能需要小幅适配。
+五个插件都面向当前 DSH Web 客户端，依赖宿主提供的 slot 与服务（`conversation.composer.dock`、`plugins.row.config`、`shell.overlay`、`ctx.configForms`、`storageDomain`、`modelDirectories`），DSH 大版本升级后可能需要小幅适配。
 
 ## 对话内搜索（chat-search）
 
@@ -38,6 +39,16 @@
 - 点击弹出浮层：分支、新增（`+n`）、删除（`−n`）、未跟踪文件数。
 - detached HEAD 显示短 SHA；非 git 仓库在状态行用红字显示错误码（如 `not-a-git-repo`），悬停给出完整原因。
 - 每 8 秒刷新一次，打开浮层时也刷新。没有配置项。
+
+## DeepSeek 平峰/高峰（deepseek-peak）
+
+使用 DeepSeek 系模型时，在输入框下方状态行（轮次 / 用量 / 上下文那一行）显示 **高峰** 或 **平峰**；其他模型下隐藏。
+
+- 高峰按 DeepSeek 官方北京时间口径：周一至周五（不含中国法定节假日）09:00–12:00、14:00–18:00；其余时间（含周末及中国法定节假日全天）为平峰。
+- 高峰用红字、平峰用蓝字；悬停或键盘聚焦时显示当前时段的时间范围。
+- 显示在宿主上下文占用率指标的右侧。
+- 内置 2026–2027 年中国法定节假日；之后的年份按工作日/周末判断。
+- 没有配置项，也不保存数据。
 
 ## 工作区右键菜单（workspace-menu）
 
@@ -75,7 +86,7 @@
 2. 点 **添加插件**，展开箭头菜单，选择 **安装第三方插件**。
 3. 填入某个包目录的绝对路径，例如 `<repo>\packages\chat-search`，点 **安装**。
 4. 安装完成后点 **立即启用**。
-5. 需要分支 pill、工作区右键菜单和工作区分组的话，对 `<repo>\packages\git-branch-pill`、`<repo>\packages\workspace-menu`、`<repo>\packages\workspace-groups` 重复以上步骤。
+5. 需要分支 pill、平峰/高峰指示、工作区右键菜单和工作区分组的话，对 `<repo>\packages\git-branch-pill`、`<repo>\packages\deepseek-peak`、`<repo>\packages\workspace-menu`、`<repo>\packages\workspace-groups` 重复以上步骤。
 
 插件页会替你完成安装、选中 bundle 和 profile 重组。
 
@@ -84,6 +95,7 @@
 ```powershell
 dsh plugin --profile desktop add <repo>\packages\chat-search
 dsh plugin --profile desktop add <repo>\packages\git-branch-pill
+dsh plugin --profile desktop add <repo>\packages\deepseek-peak
 dsh plugin --profile desktop add <repo>\packages\workspace-menu
 dsh plugin --profile desktop add <repo>\packages\workspace-groups
 ```
@@ -92,9 +104,10 @@ dsh plugin --profile desktop add <repo>\packages\workspace-groups
 
 ### 验证
 
-- 插件页里 **对话内搜索**、**Git 分支速览**、**工作区右键菜单** 与 **工作区分组** 显示为已安装、已启用。
+- 插件页里 **对话内搜索**、**Git 分支速览**、**DeepSeek 平峰/高峰**、**工作区右键菜单** 与 **工作区分组** 显示为已安装、已启用。
 - `Ctrl+F` 能打开搜索条，输入关键词有高亮，配置页显示三个字段。
 - 输入框状态行出现分支 pill，点击能弹出浮层。
+- 使用 DeepSeek 模型时，状态行的上下文指标右侧出现 **高峰** 或 **平峰**，悬停可看时段范围。
 - 右键工作区行能弹出工作区菜单；启用分组插件时包含 **移动到分组**。
 - 创建至少一个分组后侧栏出现分组标题；有未分组项目时显示 **未分组** 标题。
 
@@ -105,6 +118,7 @@ dsh plugin --profile desktop add <repo>\packages\workspace-groups
 ```powershell
 dsh plugin --profile desktop remove @local/dsh-chat-search
 dsh plugin --profile desktop remove @local/dsh-git-branch-pill
+dsh plugin --profile desktop remove @local/dsh-deepseek-peak
 dsh plugin --profile desktop remove @local/dsh-workspace-menu
 dsh plugin --profile desktop remove @local/dsh-workspace-groups
 ```

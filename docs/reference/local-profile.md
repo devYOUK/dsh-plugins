@@ -1,6 +1,6 @@
 ---
 owner: "@sutpc"
-last_verified: 2026-12-15
+last_verified: 2026-12-18
 review_interval_days: 90
 source:
   - "dsh plugin --profile desktop add <path>"
@@ -41,5 +41,6 @@ dsh plugin --profile desktop remove @local/<包名>
 ```powershell
 npm run check
 npm run docs:check
+npm run test:deepseek-peak
 npm run test:workspace-groups
 ```

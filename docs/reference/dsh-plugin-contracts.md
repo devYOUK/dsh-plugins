@@ -1,6 +1,6 @@
 ---
 owner: "@sutpc"
-last_verified: 2026-12-16
+last_verified: 2026-12-18
 review_interval_days: 90
 source:
   - "app.asar/dsh/node_modules/@deepseek-ai/dsh-client-ui-workspace/lib/client.js"
@@ -9,13 +9,17 @@ source:
   - "app.asar/dsh/node_modules/@deepseek-ai/dsh-storage-domain/lib/index.js"
   - "app.asar/dsh/node_modules/@deepseek-ai/dsh-api-gateway/lib/index.js"
   - "app.asar/dsh/node_modules/@deepseek-ai/dsh-typert-protocol/lib/index.js"
+  - "app.asar/dsh/node_modules/@deepseek-ai/dsh-client-ui-model-selection/src/client/directory.ts"
+  - "app.asar/dsh/node_modules/@deepseek-ai/dsh-client-ui-conversation/src/client/skeleton/InputBar.module.css"
+  - "app.asar/dsh/node_modules/@deepseek-ai/dsh-client-ui-conversation/src/client/skeleton/ContextMeter.tsx"
   - "DSH 内置升级指南：Migrate native desktop file actions（session → desktopFiles）"
+  - "DeepSeek API 文档：模型 & 价格（2026-12-18 核对）"
   - "cordis_inspect_query：Slots / Service / Config"
 ---
 
 # DSH 插件契约速查
 
-本仓库插件依赖的宿主表面。核对日期 2026-12-16；超过 90 天需重新验证。
+本仓库插件依赖的宿主表面。核对日期 2026-12-18；超过 90 天需重新验证。
 
 ## Slots
 
@@ -34,6 +38,7 @@ source:
 | `ctx.workspaces` | `rename(workspaceId, title)`、`create({ path })`、`insertBefore(workspaceId, beforeWorkspaceId?)` |
 | `ctx.remote.desktopFiles` | `open({ path, action? })` → RemoteResult；`session/openWorkspacePath` 已迁移至此 |
 | `ctx.locale` | `bind(ns)`、`register(ns, { zh, en })` |
+| `ctx.get('modelDirectories')` | `directoryFor(sessionId)` → 会话目录；`store.getSnapshot().current` 包含会话选择与目录默认模型，provider 为 `{ provider, model, reasoningEffort? }` |
 | `ctx.get('workspaceGroups')` | 本仓库分组插件提供；`getSnapshot()` / `subscribe()` 与分组操作，非宿主内置 |
 
 ## Host 存储与 Remote
@@ -60,6 +65,7 @@ source:
 | `HoverCard` 包裹的 `span` | 工作区/会话行外层 | 项目行和会话行不是 section 的直接子节点，需在 section 内向下查找 `data-row-key` |
 | `[class*="projectText"] [class*="title"]` | 工作区行标题 | 搜索态按工作区标题映射分组 |
 | `[class*="searchResultWorkspace"]` | 搜索结果的工作区标签 | 搜索态把会话结果归入所属分组 |
+| `[data-composer-dock]` | 输入框下方状态行 | flex 行；slot 条目先渲染，宿主 ContextMeter 在其后；子项可用 CSS `order` 调整视觉顺序 |
 
 ## 宿主本地状态
 
@@ -69,6 +75,8 @@ source:
 ## 主题 token
 
 - 主题蓝：`--dsw-alias-state-business-primary`（DeepSeek 蓝）。
+- 错误/高峰红：`--dsw-alias-state-error-primary`。
+- 悬停提示：`--dsw-alias-tooltip-bg`、`--dsw-alias-tooltip-label`。
 - 文本：`--dsw-alias-label-primary/secondary/tertiary`。
 - 表面：`--dsw-specific-menu`、`--dsw-alias-bg-layer-2/3`、`--dsw-elevation-prominent`。
 

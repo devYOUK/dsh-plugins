@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DeepSeek peak / off-peak",
+    "description": "Shows whether the current Beijing time is peak or off-peak when a DeepSeek model is selected; hover for the time ranges."
+  }
+}

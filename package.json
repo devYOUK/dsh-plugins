@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "check": "node scripts/check.mjs",
+    "test:deepseek-peak": "node scripts/deepseek-peak.mjs",
     "test:workspace-groups": "node scripts/workspace-groups-state.mjs && node scripts/workspace-groups-client.mjs",
     "docs:check": "python .agents/skills/spec-to-delivery/scripts/check_docs.py --root . --check-links",
     "docs:index": "python .agents/skills/spec-to-delivery/scripts/gen_spec_index.py --root ."

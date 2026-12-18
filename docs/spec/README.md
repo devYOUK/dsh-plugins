@@ -17,10 +17,11 @@
 <!-- spec-index:start -->
 ## 状态看板
 
-共 5 个需求。
+共 6 个需求。
 
 | 状态 | 含义 | 数量 |
 | --- | --- | --- |
+| G4 | 实现与自测完成，待验收 | 1 |
 | released | 已发布 | 5 |
 
 ## 需求列表
@@ -32,4 +33,5 @@
 | [spec-0003](spec-0003-git-branch-pill/README.md) | Git 分支速览 | S | released | 0.1.0 |
 | [spec-0004](spec-0004-workspace-menu/README.md) | 工作区右键菜单 | S | released | 0.1.0 |
 | [spec-0005](spec-0005-workspace-groups/README.md) | 工作区分组 | M | released | 0.1.0 |
+| [spec-0006](spec-0006-deepseek-peak/README.md) | DeepSeek 平峰/高峰状态 | S | G4 | 0.1.0 |
 <!-- spec-index:end -->
