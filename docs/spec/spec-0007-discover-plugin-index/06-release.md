@@ -13,7 +13,7 @@ updated: 2026-12-18
 
 ## 验证
 
-- 推送到 `origin/main` 后，`https://raw.githubusercontent.com/devYOUK/dsh-plugins/main/index.json` 返回 200 且内容与仓库一致。
+- 2026-12-18 已推送 `origin/main`（`c476661`）；`https://raw.githubusercontent.com/devYOUK/dsh-plugins/main/index.json` 返回 200 且内容与仓库一致。
 - 在 DSH「插件 → 发现 → 添加索引源」添加 `https://github.com/devYOUK/dsh-plugins`，看到 5 个插件及本地化标题/图标，安装后显示已安装 0.1.0。
 - 运行 `npm run index:check` 确认索引与包提交一致。
 

@@ -16,5 +16,5 @@ updated: 2026-12-18
 - [x] 更新 `docs/development.md`、`docs/reference/dsh-plugin-contracts.md`、`docs/README.md`
 - [x] 新建 spec-0007 七件套并运行 `npm run docs:index`
 - [x] 运行 `npm run check` 与 `npm run docs:check`
-- [ ] 提交并推送 `origin/main`，使发现页索引源可读取
+- [x] 提交并推送 `origin/main`，使发现页索引源可读取
 - [ ] G5：发现页实机验收并回写验收结论
